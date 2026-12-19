@@ -1,4 +1,4 @@
-# AGENTS.md — instructions for AI coding agents
+# AGENTS.md: instructions for AI coding agents
 
 This file is the shared instruction set for every AI agent (Claude Code, Codex, others) working in this repository. Read it fully before making changes.
 

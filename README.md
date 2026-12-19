@@ -6,7 +6,7 @@ HumanFirewall is an open-access cybersecurity education and computational cognit
 
 Think of it as a **flight simulator for digital deception**: practice realistic security decisions in a safe, fictional environment, see exactly what you missed and why, and get targeted recommendations for what to learn next.
 
-> v0.1 — foundational prototype. Every message, person, organization and link in the simulator is fictional. Nothing leaves your browser.
+> v0.1: foundational prototype. Every message, person, organization and link in the simulator is fictional. Nothing leaves your browser.
 
 ## What's in v0.1
 
@@ -16,7 +16,7 @@ Think of it as a **flight simulator for digital deception**: practice realistic 
 | Simulation Lab | `/simulation` | Three-panel fictional mail client (list/message on mobile). Inspect senders, inert links and attachments; consult a simulated trusted-contact directory; classify, report or verify; rate confidence; get scenario-specific feedback. 10-message balanced sessions. |
 | Dashboard | `/dashboard` | Real metrics from local data: accuracy, hit/false-alarm rates, balanced accuracy, d′, criterion c, calibration, skill radar + table, recommendations, history with review, local data reset. |
 | Academy | `/academy`, `/academy/[lessonId]` | 8 original lessons with objectives, diagrams, takeaways, verified references, completion tracking, search and filters. |
-| Research Lab | `/research` | Proposed questions, scientific foundations, an interactive SDT model, roadmap and ethics — clearly labelled by status. |
+| Research Lab | `/research` | Proposed questions, scientific foundations, an interactive SDT model, roadmap and ethics, clearly labelled by status. |
 | Python workspace | `research/` | Independent synthetic SDT simulation + notebook. |
 
 ## Tech stack
@@ -64,7 +64,7 @@ lib/
 data/
   scenarios/         18 fictional email scenarios + trusted contacts (Max)
   lessons/           8 lessons + verified source list (Max)
-research/            Python research workspace (Max) — not used by the app
+research/            Python research workspace (Max), not used by the app
 docs/                PRODUCT, ARCHITECTURE, ROADMAP, CONTRIBUTING
 tests/               Vitest suites
 AGENTS.md            Shared instructions for AI coding agents

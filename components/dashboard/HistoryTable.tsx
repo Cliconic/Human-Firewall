@@ -6,6 +6,8 @@ import type { DetailedSimulationResult } from "@/lib/types";
 import { getScenario } from "@/data/scenarios";
 import { evaluateDecision } from "@/lib/scoring/outcome";
 import { FeedbackPanel } from "@/components/simulation/FeedbackPanel";
+import { EmailMessage } from "@/components/simulation/EmailMessage";
+import { evidenceByLocation } from "@/components/simulation/evidence";
 import { CONFIDENCE_OPTIONS } from "@/components/simulation/constants";
 import { pct, shortDate } from "./format";
 
@@ -52,7 +54,7 @@ export function HistoryTable({ history }: { history: DetailedSimulationResult[] 
                     {r.decisionDetails.verifiedIndependently && <span className="ml-1.5 rounded bg-verified/10 px-1.5 py-0.5 text-[0.65rem] text-verified">verified</span>}
                   </td>
                   <td className="py-2.5 pr-3 text-muted">{confidenceLabel(r.confidence)}</td>
-                  <td className={`py-2.5 pr-3 ${ev?.correct || ev?.outcome === "unresolved" ? "text-verified" : "text-signal"}`}>{ev ? (ev.correct ? "Correct" : ev.outcome === "false-alarm" ? "False alarm" : ev.outcome === "unresolved" ? "Chose to verify" : "Missed") : "—"}</td>
+                  <td className={`py-2.5 pr-3 ${ev?.correct || ev?.outcome === "unresolved" ? "text-verified" : "text-signal"}`}>{ev ? (ev.correct ? "Correct" : ev.outcome === "false-alarm" ? "False alarm" : ev.outcome === "unresolved" ? "Chose to verify" : "Missed") : "n/a"}</td>
                   <td className="py-2.5 text-right">
                     {s && (
                       <button type="button" onClick={() => setReview(r)} className="text-xs text-muted underline-offset-4 hover:text-cream hover:underline">
@@ -73,10 +75,13 @@ export function HistoryTable({ history }: { history: DetailedSimulationResult[] 
         className="m-auto max-h-[90vh] w-[min(94vw,820px)] overflow-y-auto rounded-[14px] bg-transparent p-0 backdrop:bg-black/70"
       >
         {review && reviewScenario && (
-          <div className="relative">
+          <div className="relative space-y-3">
             <button type="button" onClick={() => setReview(null)} aria-label="Close review" className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-graphite text-cream hover:bg-graphite-2">
               <X className="size-4" aria-hidden />
             </button>
+            <div className="rounded-[14px] bg-white p-4 sm:p-6">
+              <EmailMessage content={reviewScenario.content} evidence={evidenceByLocation(reviewScenario)} sideNotes={false} compact />
+            </div>
             <FeedbackPanel scenario={reviewScenario} result={review} />
           </div>
         )}

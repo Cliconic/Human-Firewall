@@ -12,7 +12,7 @@ import type { AuthoredEmailScenario } from "@/lib/types";
  * (brightline.example). Difficulty (1–5) is an author estimate informed by the
  * NIST Phish Scale idea that difficulty depends on both message cues and how
  * well the message fits the recipient's context. It has NOT been empirically
- * calibrated — see docs/ROADMAP.md (Max: scientific difficulty assessment).
+ * calibrated. See docs/ROADMAP.md (Max: scientific difficulty assessment).
  *
  * Authoring rule: the visible `content` and `context` must never reveal the
  * answer. Ground truth lives in `isFraudulent`, `explanation`, `safeAction`
@@ -44,9 +44,10 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Compare a sender's domain with the organization's real domain", "Recognize a deadline used to rush a sign-in"],
     difficultyRationale: "Multiple classic cues (external lookalike domain, 24-hour threat, sign-in link) and a generic greeting.",
     debrief: {
+      summary: "The link looks like Brightline IT, but it goes to brightline-helpdesk.example, a domain Brightline doesn't own.",
       evidence: [
         { cue: "Lookalike sender domain", detail: "brightline-helpdesk.example is a different domain from brightline.example. Adding words like 'helpdesk' to a brand name is a common trick.", location: "sender" },
-        { cue: "Sign-in link to an outside site", detail: "The button leads to brightline-helpdesk.example/…/confirm-login — a page that would ask for your password.", location: "link" },
+        { cue: "Sign-in link to an outside site", detail: "The button leads to brightline-helpdesk.example/…/confirm-login, a page that would ask for your password.", location: "link" },
         { cue: "Artificial deadline", detail: "'Rejected within 24 hours' creates pressure to act before thinking.", location: "body" },
         { cue: "Doesn't match your experience", detail: "You haven't had any mail problems, and IT normally writes from helpdesk@brightline.example.", location: "context" },
       ],
@@ -71,20 +72,21 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderAddress: "news@brightline.example",
       recipientName: "Alex Morgan",
       subject: "This week at Brightline: new kitchen hours + portfolio night",
-      body: "Hi everyone,\n\nA few quick updates:\n\n• The kitchen will close at 4pm on Friday for cleaning.\n• Portfolio night is moving to the 3rd-floor studio. Bring a friend!\n• Reminder: the bike room code changes on Monday — ask Jordan at the front desk.\n\nFull details and photos from last month's open house are on the intranet.\n\n— The Brightline team",
+      body: "Hi everyone,\n\nA few quick updates:\n\n• The kitchen will close at 4pm on Friday for cleaning.\n• Portfolio night is moving to the 3rd-floor studio. Bring a friend!\n• Reminder: the bike room code changes on Monday, so ask Jordan at the front desk.\n\nFull details and photos from last month's open house are on the intranet.\n\nThe Brightline team",
       sentAt: "2026-03-02T09:30:00",
       links: [{ label: "Read the full newsletter", displayDestination: "https://intranet.brightline.example/news/week-10" }],
       attachments: [],
     },
     context: "You receive this newsletter every Monday morning. Portfolio night was announced at last week's staff meeting.",
     explanation: "This is a routine internal newsletter from Brightline's real domain. The link points to Brightline's own intranet, it asks for nothing sensitive, and the content matches what you already know.",
-    safeAction: "Reading it is fine. Notice that it doesn't ask for anything — and that the bike-room code is shared in person, not by email.",
+    safeAction: "Reading it is fine. Notice that it doesn't ask for anything, and that the bike-room code is shared in person, not by email.",
     learningObjectives: ["Recognize low-risk routine messages", "Avoid treating every email as a threat"],
     difficultyRationale: "Expected, routine, from the correct domain, no request for action or data.",
     debrief: {
+      summary: "Real Brightline sender, a link to Brightline's own intranet, and nothing sensitive asked for.",
       evidence: [
         { cue: "Correct domain", detail: "news@brightline.example is Brightline's real domain.", location: "sender" },
-        { cue: "Link stays on the organization's site", detail: "intranet.brightline.example is a subdomain of brightline.example — the part right before '.example' is 'brightline'.", location: "link" },
+        { cue: "Link stays on the organization's site", detail: "intranet.brightline.example is a subdomain of brightline.example: the part right before '.example' is 'brightline'.", location: "link" },
         { cue: "No sensitive request", detail: "Nothing asks for passwords, payments or personal data. Even the door code is handled in person.", location: "body" },
         { cue: "Matches expectations", detail: "It arrives every Monday and mentions an event you already heard about.", location: "context" },
       ],
@@ -119,11 +121,12 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Notice when a message doesn't fit what you know", "Treat small payment requests as requests for card details"],
     difficultyRationale: "Plausible because many people are expecting parcels, but contradicts the user's specific order context.",
     debrief: {
+      summary: "A tiny fee is the bait to get your card number on a site that isn't Swiftpost's.",
       evidence: [
-        { cue: "Wrong carrier for your order", detail: "Your lamp ships with Carrow Freight — a Swiftpost delivery problem doesn't fit.", location: "context" },
+        { cue: "Wrong carrier for your order", detail: "Your lamp ships with Carrow Freight, so a Swiftpost delivery problem doesn't fit.", location: "context" },
         { cue: "Payment link on a separate domain", detail: "swiftpost-redelivery.example is not the domain your Swiftpost app uses.", location: "link" },
         { cue: "Small fee, big ask", detail: "The amount is tiny, but paying requires your full card number, expiry date and security code.", location: "body" },
-        { cue: "Generic greeting", detail: "'Dear Customer' — a real carrier account would usually know your name.", location: "sender" },
+        { cue: "Generic greeting", detail: "'Dear Customer': a real carrier account would usually know your name.", location: "sender" },
       ],
       cognitiveConcepts: [
         { name: "Low-cost compliance", detail: "A small amount feels too minor to scrutinize, which lowers our guard." },
@@ -153,10 +156,11 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     },
     context: "You bank with Harborline Credit Union and get a statement email around the 1st of each month. Your account number ends in 0417.",
     explanation: "This matches Harborline's normal monthly notice: correct domain, your real account ending, no sign-in link, and it explicitly tells you to use the app or type the address yourself.",
-    safeAction: "It's safe to open your statement — through the app or by typing the address, exactly as the email suggests.",
+    safeAction: "It's safe to open your statement through the app or by typing the address, exactly as the email suggests.",
     learningObjectives: ["Recognize patterns of legitimate financial communication", "Value messages that point you to channels you already trust"],
     difficultyRationale: "Financial emails trigger suspicion, but every verifiable detail is consistent.",
     debrief: {
+      summary: "Right domain, your real account ending, and no link: it tells you to use the app yourself.",
       evidence: [
         { cue: "Correct domain and personal detail", detail: "harborline.example is your bank's domain, and the last four digits match your account.", location: "sender" },
         { cue: "No sign-in link", detail: "The only link goes to a privacy notice on harborline.example. You're told to use the app or type the address.", location: "link" },
@@ -181,7 +185,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderName: "Priya Natarajan",
       senderAddress: "priya.natarajan.office@mailbox.example",
       recipientName: "Alex",
-      subject: "Quick favor — are you at your desk?",
+      subject: "Quick favor, are you at your desk?",
       body: "Alex,\n\nI'm stuck in back-to-back client meetings and can't take calls. I need you to pick up six $100 gift cards for a client appreciation surprise before 2pm. Please keep this between us until it's done.\n\nScratch the backs and send me photos of the codes here. I'll make sure you're reimbursed today.\n\nPriya\nSent from my phone",
       sentAt: "2026-03-03T11:47:00",
       links: [],
@@ -193,17 +197,18 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Recognize authority used to bypass normal process", "Know that requests for gift card codes are a strong warning sign"],
     difficultyRationale: "Leverages a real name and accurate schedule; no link to inspect, so the cues are in the sender and the request itself.",
     debrief: {
+      summary: "Your director wouldn't ask for secret gift cards from a personal webmail address.",
       evidence: [
         { cue: "Personal webmail address", detail: "priya.natarajan.office@mailbox.example is not her work address (priya.natarajan@brightline.example). Display names can be set to anything.", location: "sender" },
         { cue: "Gift card codes", detail: "Legitimate businesses don't ask employees to send photos of gift card codes. Once shared, the money is gone.", location: "body" },
         { cue: "Secrecy and no calls", detail: "'Keep this between us' and 'can't take calls' are designed to stop you from verifying.", location: "body" },
-        { cue: "Accurate context can be public", detail: "Her being in meetings is true — schedules and job titles are often easy to learn.", location: "context" },
+        { cue: "Accurate context can be public", detail: "Her being in meetings is true. Schedules and job titles are often easy to learn.", location: "context" },
       ],
       cognitiveConcepts: [
         { name: "Authority bias", detail: "We tend to comply with requests that appear to come from people with power over us." },
         { name: "Commitment and helpfulness", detail: "'Quick favor' frames compliance as being a good colleague." },
       ],
-      verificationOutcome: { contactId: "priya-natarajan", response: "Priya texts back: 'Not me! I'd never ask for gift cards. Please report it to IT — thank you for checking.'" },
+      verificationOutcome: { contactId: "priya-natarajan", response: "Priya texts back: 'Not me! I'd never ask for gift cards. Please report it to IT. Thank you for checking.'" },
     },
   },
   {
@@ -220,17 +225,18 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderAddress: "priya.natarajan@brightline.example",
       recipientName: "Alex Morgan",
       subject: "slides for thurs",
-      body: "Alex — can you look over the visual identity section before Thursday? Pages 8–14. Mostly checking the new palette reads well on the projector.\n\nNo rush tonight, tomorrow is fine. Thx\n\nP",
+      body: "Alex, can you look over the visual identity section before Thursday? Pages 8–14. Mostly checking the new palette reads well on the projector.\n\nNo rush tonight, tomorrow is fine. Thx\n\nP",
       sentAt: "2026-03-03T22:41:00",
       links: [],
       attachments: [{ name: "Board_Review_Q1_draft.pptx", fileType: "PowerPoint presentation · 4.2 MB" }],
     },
     context: "Thursday's board review is on your calendar, and you designed the new palette. Priya often sends short emails late in the evening.",
-    explanation: "It's terse, late at night and comes with an attachment — features that can feel suspicious — but it's from Priya's real work address, matches a meeting on your calendar, relates to work you did, and explicitly says there's no rush.",
+    explanation: "It's terse, late at night and comes with an attachment (features that can feel suspicious), but it's from Priya's real work address, matches a meeting on your calendar, relates to work you did, and explicitly says there's no rush.",
     safeAction: "Reviewing the slides is reasonable. Opening work attachments from a verified colleague that match an expected task is normal.",
     learningObjectives: ["Distinguish unusual style from genuine warning signs", "Use context to support, not just undermine, trust"],
     difficultyRationale: "Surface features (late night, terse, attachment, authority) resemble attacks; the deeper context supports legitimacy.",
     debrief: {
+      summary: "It feels abrupt, but it's Priya's real address, it matches your calendar, and there's no rush.",
       evidence: [
         { cue: "Real work address", detail: "priya.natarajan@brightline.example is her actual address.", location: "sender" },
         { cue: "Fits your calendar and your work", detail: "The board review is Thursday and you designed the palette being reviewed.", location: "context" },
@@ -238,9 +244,9 @@ export const emailScenarios: AuthoredEmailScenario[] = [
         { cue: "Expected file type", detail: "A slide deck for a slide review. It doesn't ask you to enable anything or sign in.", location: "attachment" },
       ],
       cognitiveConcepts: [
-        { name: "False alarms", detail: "Treating every unusual email as an attack trains people to ignore real work — and teaches colleagues to route around security." },
+        { name: "False alarms", detail: "Treating every unusual email as an attack trains people to ignore real work, and teaches colleagues to route around security." },
       ],
-      verificationOutcome: { contactId: "priya-natarajan", response: "Priya replies: 'Yes, that's me — thanks for taking a look!'" },
+      verificationOutcome: { contactId: "priya-natarajan", response: "Priya replies: 'Yes, that's me. Thanks for taking a look!'" },
     },
   },
   {
@@ -253,7 +259,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     recommendedLessonIds: ["verifying-sender-identity", "independent-verification"],
     verificationAvailable: true,
     content: {
-      senderName: "Corvid Print Co. — Accounts",
+      senderName: "Corvid Print Co. Accounts",
       senderAddress: "accounts@corvidprlnt.example",
       recipientName: "Alex Morgan",
       subject: "Updated remittance details for invoice CP-2291",
@@ -263,11 +269,12 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       attachments: [{ name: "Corvid_Remittance_Update.pdf", fileType: "PDF document · 88 KB" }],
     },
     context: "Brightline does order posters from Corvid Print Co., whose emails come from corvidprint.example. Invoice CP-2291 is real and due next week. You usually forward invoices to Dana in Finance.",
-    explanation: "Look closely at the domain: corvidprlnt.example uses an 'l' where 'corvidprint' has an 'i'. The message knows a real invoice number — possibly from a compromised mailbox — and asks for bank details to change, which should always be confirmed by phone using a number you already have.",
+    explanation: "Look closely at the domain: corvidprlnt.example uses an 'l' where 'corvidprint' has an 'i'. The message knows a real invoice number (possibly from a compromised mailbox) and asks for bank details to change, which should always be confirmed by phone using a number you already have.",
     safeAction: "Don't forward the new bank details. Call Corvid using the number in the signed contract and let Dana in Finance know. Report the message.",
     learningObjectives: ["Spot single-character lookalike domains", "Always verify payment-detail changes out of band"],
     difficultyRationale: "Uses accurate business context (real vendor, real invoice) and a subtle one-character domain substitution.",
     debrief: {
+      summary: "corvidprlnt.example swaps an 'i' for an 'l', and bank changes should always be confirmed by phone.",
       evidence: [
         { cue: "One-character lookalike", detail: "corvidpr-l-nt vs. corvidpr-i-nt. At normal reading speed, the brain autocorrects it.", location: "sender" },
         { cue: "Bank details change", detail: "Changing where money goes is the highest-risk request a vendor can make. Legitimate firms expect you to verify it.", location: "body" },
@@ -294,21 +301,22 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderName: "Corvid Print Co.",
       senderAddress: "billing@corvidprint.example",
       recipientName: "Alex Morgan",
-      subject: "Invoice CP-2291 — Brightline poster run (PO 7718)",
+      subject: "Invoice CP-2291: Brightline poster run (PO 7718)",
       body: "Hello Alex,\n\nPlease find attached invoice CP-2291 for the spring poster run (PO 7718): 250 × A2 posters, matte finish.\n\nPayment terms are net 30, to the account on file. If anything looks off, just reply or give us a call.\n\nThanks for your business!\nCorvid Print Co. Billing",
       sentAt: "2026-02-26T15:02:00",
       links: [],
       attachments: [{ name: "Invoice_CP-2291.pdf", fileType: "PDF document · 132 KB" }],
     },
     context: "You placed the poster order with Corvid (PO 7718) for 250 A2 matte posters. Corvid's emails come from corvidprint.example.",
-    explanation: "Every detail lines up with the order you placed: correct domain, matching purchase order and quantity, standard terms, and it says to pay 'the account on file' — no new payment details.",
+    explanation: "Every detail lines up with the order you placed: correct domain, matching purchase order and quantity, standard terms, and it says to pay 'the account on file', with no new payment details.",
     safeAction: "Forward it to Finance as usual. It's fine to open an invoice you expected from a known vendor.",
     learningObjectives: ["Use purchase details to confirm legitimacy", "Recognize the absence of risky requests"],
     difficultyRationale: "Invoices with PDFs are a common attack theme, so this requires matching details rather than reacting to the format.",
     debrief: {
+      summary: "Everything matches your real order, and it says to pay the account already on file.",
       evidence: [
-        { cue: "Correct vendor domain", detail: "billing@corvidprint.example matches Corvid's real domain — check letter by letter.", location: "sender" },
-        { cue: "Matches your order", detail: "PO 7718, 250 posters, matte finish — all consistent with what you ordered.", location: "body" },
+        { cue: "Correct vendor domain", detail: "billing@corvidprint.example matches Corvid's real domain. Check letter by letter.", location: "sender" },
+        { cue: "Matches your order", detail: "PO 7718, 250 posters, matte finish: all consistent with what you ordered.", location: "body" },
         { cue: "No new payment details", detail: "It refers to 'the account on file', so nothing about where money goes is changing.", location: "body" },
       ],
       cognitiveConcepts: [
@@ -342,10 +350,11 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Read a URL from right to left to find the real domain", "Recognize payroll/direct-deposit change requests as high risk"],
     difficultyRationale: "Timed alongside a real HR event and uses a subdomain trick that defeats casual link inspection.",
     debrief: {
+      summary: "The link says Brightline, but it really goes to payroll-verify.example, a site Brightline doesn't own.",
       evidence: [
         { cue: "Subdomain trick", detail: "In brightline.example.payroll-verify.example, the registered domain is payroll-verify.example. Everything to the left is just a label its owner chose.", location: "link" },
         { cue: "Lookalike sender", detail: "brightline-benefits.example is not brightline.example.", location: "sender" },
-        { cue: "Credentials + banking details", detail: "The request combines your password and where your pay goes — two of the most valuable things an attacker can get.", location: "body" },
+        { cue: "Credentials + banking details", detail: "The request combines your password and where your pay goes: two of the most valuable things an attacker can get.", location: "body" },
         { cue: "Borrowed context", detail: "It rides on the real open-enrollment announcement, but no provider change was mentioned.", location: "context" },
       ],
       cognitiveConcepts: [
@@ -369,21 +378,22 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderAddress: "people-ops@brightline.example",
       recipientName: "Alex Morgan",
       subject: "Reminder: benefits open enrollment closes Friday",
-      body: "Hi Alex,\n\nJust a reminder that open enrollment closes this Friday at 5pm. If you don't make changes, your current plan carries over automatically — so no action is needed if you're happy with it.\n\nYou can compare plans on the benefits site (same sign-in as always). Questions? Grab me in chat or drop by Thursday's Q&A session in the lounge.\n\nMarcus\nPeople Operations",
+      body: "Hi Alex,\n\nJust a reminder that open enrollment closes this Friday at 5pm. If you don't make changes, your current plan carries over automatically, so no action is needed if you're happy with it.\n\nYou can compare plans on the benefits site (same sign-in as always). Questions? Grab me in chat or drop by Thursday's Q&A session in the lounge.\n\nMarcus\nPeople Operations",
       sentAt: "2026-03-05T10:15:00",
       links: [{ label: "Compare plans", displayDestination: "https://benefits.brightline.example/enrollment" }],
       attachments: [],
     },
     context: "Open enrollment was announced at last week's all-hands, with a Friday deadline and a Thursday Q&A session.",
-    explanation: "This has a deadline, but it's a genuine one that was announced in person — and it tells you that doing nothing is fine. The sender and link both use Brightline's real domain, and you're offered in-person ways to ask questions.",
-    safeAction: "It's safe to use the benefits site. You could also type benefits.brightline.example yourself — a good habit that costs nothing.",
+    explanation: "This has a deadline, but it's a genuine one that was announced in person, and it tells you that doing nothing is fine. The sender and link both use Brightline's real domain, and you're offered in-person ways to ask questions.",
+    safeAction: "It's safe to use the benefits site. You could also type benefits.brightline.example yourself. It's a good habit that costs nothing.",
     learningObjectives: ["Distinguish genuine deadlines from manufactured urgency", "Recognize a legitimate subdomain"],
-    difficultyRationale: "Contains urgency and a sign-in link — common phishing cues — but they are non-diagnostic here.",
+    difficultyRationale: "Contains urgency and a sign-in link (common phishing cues), but they are non-diagnostic here.",
     debrief: {
+      summary: "The deadline is real and was announced in person, and the link stays on brightline.example.",
       evidence: [
-        { cue: "Real domain, real subdomain", detail: "benefits.brightline.example — the part right before '.example' is 'brightline'.", location: "link" },
+        { cue: "Real domain, real subdomain", detail: "benefits.brightline.example: the part right before '.example' is 'brightline'.", location: "link" },
         { cue: "Deadline with a safe default", detail: "'No action is needed if you're happy' removes pressure instead of creating it.", location: "body" },
-        { cue: "Offers other channels", detail: "Chat and an in-person Q&A — scammers avoid inviting verification.", location: "body" },
+        { cue: "Offers other channels", detail: "Chat and an in-person Q&A. Scammers avoid inviting verification.", location: "body" },
         { cue: "Announced in advance", detail: "You heard about this deadline at the all-hands.", location: "context" },
       ],
       cognitiveConcepts: [
@@ -406,7 +416,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderAddress: "jordan.kim@brightline.example",
       recipientName: "Alex Morgan",
       subject: "Re: Fall workshop logistics",
-      body: "Hey Alex,\n\nFollowing up on our chat last week — I put the room options and catering quotes in a doc. Can you take a look and add your notes on the AV setup?\n\nYou'll need to sign in with your Brightline email to view it.\n\nThanks!\nJordan",
+      body: "Hey Alex,\n\nFollowing up on our chat last week. I put the room options and catering quotes in a doc. Can you take a look and add your notes on the AV setup?\n\nYou'll need to sign in with your Brightline email to view it.\n\nThanks!\nJordan",
       sentAt: "2026-03-05T14:38:00",
       links: [{ label: "Fall_Workshop_Plan (shared doc)", displayDestination: "https://docshare-viewer.example/s/brightline/fall-workshop/login" }],
       attachments: [],
@@ -417,9 +427,10 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Recognize that a correct sender address isn't proof of safety", "Verify through a separate channel when a trusted contact sends an odd request"],
     difficultyRationale: "Real sender, real shared context; only link inspection or independent verification reveals the problem.",
     debrief: {
+      summary: "Jordan's real account sent it, but the link asks you to sign in on docshare-viewer.example, not Brightline's drive.",
       evidence: [
         { cue: "Sign-in page outside Brightline", detail: "docshare-viewer.example is not drive.brightline.example. A shared doc shouldn't need you to type your password into an outside site.", location: "link" },
-        { cue: "Correct sender — possibly compromised", detail: "When an attacker controls a real mailbox, the sender address looks perfect. That's why it's worth checking links even from colleagues.", location: "sender" },
+        { cue: "Correct sender, possibly compromised", detail: "When an attacker controls a real mailbox, the sender address looks perfect. That's why it's worth checking links even from colleagues.", location: "sender" },
         { cue: "Plausible thread", detail: "A 'Re:' subject and a real topic lower suspicion. Attackers in a compromised account can read past messages.", location: "subject" },
       ],
       cognitiveConcepts: [
@@ -454,9 +465,10 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Evaluate alarming messages calmly against what you know", "Recognize safe-channel guidance in legitimate alerts"],
     difficultyRationale: "Alarm framing and security vocabulary invite suspicion; the decisive evidence is contextual.",
     debrief: {
+      summary: "It matches what you did this morning, comes from Brightline, and has no link to click.",
       evidence: [
         { cue: "Matches your own action", detail: "You signed in on a new Mac with Safari at about 8:50 this morning.", location: "context" },
-        { cue: "No link to click", detail: "It asks you to type the address yourself — attackers need you to click their link.", location: "body" },
+        { cue: "No link to click", detail: "It asks you to type the address yourself. Attackers need you to click their link.", location: "body" },
         { cue: "Correct domain", detail: "accounts@brightline.example.", location: "sender" },
       ],
       cognitiveConcepts: [
@@ -490,6 +502,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Recognize 'too good to be true' offers", "Never share PINs or full identity details by email"],
     difficultyRationale: "Many cues at once: unexpected prize, generic greeting, wrong domain, request for a PIN.",
     debrief: {
+      summary: "No real library needs your card PIN to hand you a prize you never entered.",
       evidence: [
         { cue: "Prize you didn't enter", detail: "You can't win a raffle you never entered.", location: "context" },
         { cue: "Asks for a PIN and identity details", detail: "Date of birth plus address plus a PIN is enough to impersonate you. No legitimate prize requires it.", location: "body" },
@@ -515,7 +528,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderAddress: "notices@harborvalleylibrary.example",
       recipientName: "Alex Morgan",
       subject: "Your hold is ready: The Overstory",
-      body: "Hello Alex,\n\nThe item you placed on hold is ready for pickup at the Main Street branch:\n\nThe Overstory — Richard Powers\nAvailable until: Saturday\n\nBring your library card to the holds shelf near the entrance.\n\nHappy reading,\nHarbor Valley Library",
+      body: "Hello Alex,\n\nThe item you placed on hold is ready for pickup at the Main Street branch:\n\nThe Overstory by Richard Powers\nAvailable until: Saturday\n\nBring your library card to the holds shelf near the entrance.\n\nHappy reading,\nHarbor Valley Library",
       sentAt: "2026-03-06T12:02:00",
       links: [{ label: "Library hours", displayDestination: "https://harborvalleylibrary.example/hours" }],
       attachments: [],
@@ -526,6 +539,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Recognize low-risk confirmations of your own actions"],
     difficultyRationale: "Expected, specific to the user, no request for information.",
     debrief: {
+      summary: "It matches a hold you placed and asks for nothing but picking up your book.",
       evidence: [
         { cue: "Matches your hold", detail: "You placed this exact hold at this branch.", location: "context" },
         { cue: "Real domain, no requests", detail: "harborvalleylibrary.example; the only link is to opening hours.", location: "sender" },
@@ -549,23 +563,24 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderName: "Theo Morgan",
       senderAddress: "theo.morgan.travels@mailbox.example",
       recipientName: "Alex",
-      subject: "please help — stuck in Lisbon",
+      subject: "please help, stuck in Lisbon",
       body: "Alex, it's Theo. My phone and wallet got stolen at the station and I'm writing from a hotel computer. I'm okay but I can't pay for the room or get a new ticket.\n\nCan you send $850 by wire transfer? I'll pay you back the second I'm home. Please don't tell my mom yet, she'll panic.\n\nI'll send the transfer details as soon as you reply. Thank you so much.\n\nTheo",
       sentAt: "2026-03-07T06:44:00",
       links: [],
       attachments: [],
     },
-    context: "Your cousin Theo really is traveling in Portugal — he's been posting photos publicly. His usual email is theo.m@mailbox.example, and his phone number is in your contacts.",
-    explanation: "This uses true, public details (Theo's trip) to create a believable emergency. But it's from a new address, asks for a hard-to-reverse wire transfer, and asks you to keep it secret from family — which would stop you from checking.",
+    context: "Your cousin Theo really is traveling in Portugal. He's been posting photos publicly. His usual email is theo.m@mailbox.example, and his phone number is in your contacts.",
+    explanation: "This uses true, public details (Theo's trip) to create a believable emergency. But it's from a new address, asks for a hard-to-reverse wire transfer, and asks you to keep it secret from family, which would stop you from checking.",
     safeAction: "Call or text Theo on the number you already have, or check with family. Don't send money based on an email from a new address.",
     learningObjectives: ["Recognize emotional emergencies used to bypass verification", "Verify family requests using contact details you already have"],
     difficultyRationale: "Strong emotional pull and accurate public context; cues are the new address, payment method and secrecy.",
     debrief: {
+      summary: "A new address, a wire transfer, and a plea for secrecy are what keep you from checking with family.",
       evidence: [
         { cue: "New, unfamiliar address", detail: "theo.morgan.travels@mailbox.example isn't Theo's usual theo.m@mailbox.example.", location: "sender" },
         { cue: "Wire transfer", detail: "Wires are fast and very hard to reverse.", location: "body" },
         { cue: "'Don't tell my mom'", detail: "Secrecy cuts you off from the people who could quickly confirm the story.", location: "body" },
-        { cue: "Public information", detail: "His trip is visible on social media — anyone could know it.", location: "context" },
+        { cue: "Public information", detail: "His trip is visible on social media. Anyone could know it.", location: "context" },
       ],
       cognitiveConcepts: [
         { name: "Emotional urgency", detail: "Fear for someone we love narrows attention to 'how do I help?' instead of 'is this real?'" },
@@ -587,7 +602,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderAddress: "helpdesk@brightline.example",
       recipientName: "All Staff",
       subject: "Next week: switching to the new authenticator app",
-      body: "Hi all,\n\nAs Priya mentioned at Monday's staff meeting, we're moving everyone to a new authenticator app next week. You'll get a calendar slot for a 10-minute setup at the IT desk.\n\nImportant: no one from IT will ever ask you to read out or forward a verification code. If anyone does — even if they say they're from IT — please let us know.\n\nThe setup guide is on the intranet.\n\nThanks,\nIT Help Desk",
+      body: "Hi all,\n\nAs Priya mentioned at Monday's staff meeting, we're moving everyone to a new authenticator app next week. You'll get a calendar slot for a 10-minute setup at the IT desk.\n\nImportant: no one from IT will ever ask you to read out or forward a verification code. If anyone does, even if they say they're from IT, please let us know.\n\nThe setup guide is on the intranet.\n\nThanks,\nIT Help Desk",
       sentAt: "2026-03-03T13:10:00",
       links: [{ label: "Authenticator setup guide", displayDestination: "https://intranet.brightline.example/it/authenticator-guide" }],
       attachments: [],
@@ -598,6 +613,7 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Recognize legitimate authority communications", "Notice when a message reinforces safe norms"],
     difficultyRationale: "Security-change emails are often spoofed; here the context and channel are consistent.",
     debrief: {
+      summary: "IT announced this in person, it comes from IT's real address, and it reminds you never to share codes.",
       evidence: [
         { cue: "Announced in person first", detail: "Priya mentioned this at Monday's meeting.", location: "context" },
         { cue: "Internal link", detail: "intranet.brightline.example is Brightline's own site.", location: "link" },
@@ -619,10 +635,10 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     recommendedLessonIds: ["understanding-links", "decisions-under-time-pressure"],
     verificationAvailable: true,
     content: {
-      senderName: "City of Larkspur — Parking Services",
+      senderName: "City of Larkspur Parking Services",
       senderAddress: "citations@larkspur-citypay.example",
       recipientName: "Alex Morgan",
-      subject: "Unpaid parking citation #LK-552019 — final notice",
+      subject: "Unpaid parking citation #LK-552019: final notice",
       body: "Dear Alex Morgan,\n\nOur records show an unpaid parking citation issued on Feb 24 near 5th & Alder.\n\nAmount due: $48.00\nLate penalty after March 9: $96.00\n\nTo avoid additional penalties and possible registration hold, pay online today.\n\nCity of Larkspur Parking Services",
       sentAt: "2026-03-07T09:12:00",
       links: [{ label: "Pay citation online", displayDestination: "https://larkspur-citypay.example/citation/LK-552019" }],
@@ -634,10 +650,11 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Check payment links against the official domain", "Verify fines through official channels you navigate to yourself"],
     difficultyRationale: "Personalized and partly accurate context; requires noticing a plausible-sounding but unofficial domain.",
     debrief: {
+      summary: "The payment link goes to larkspur-citypay.example, not the city's real site.",
       evidence: [
         { cue: "Unofficial payment domain", detail: "larkspur-citypay.example is not larkspur.example, even though it contains the city's name.", location: "link" },
         { cue: "Escalating penalty", detail: "Doubling fines and 'registration hold' threats are designed to make you pay immediately.", location: "body" },
-        { cue: "Partly true details", detail: "You were downtown that day — coincidence or guesswork can make a message feel personal.", location: "context" },
+        { cue: "Partly true details", detail: "You were downtown that day. Coincidence or guesswork can make a message feel personal.", location: "context" },
         { cue: "No ticket on your car", detail: "A physical citation is usually left on the vehicle.", location: "context" },
       ],
       cognitiveConcepts: [
@@ -660,8 +677,8 @@ export const emailScenarios: AuthoredEmailScenario[] = [
       senderName: "Dana Okafor (via Brightline Drive)",
       senderAddress: "no-reply@drive.brightline.example",
       recipientName: "Alex Morgan",
-      subject: "Dana Okafor shared \"Spring Campaign — Budget Notes\" with you",
-      body: "Dana Okafor (dana.okafor@brightline.example) has shared a document with you:\n\nSpring Campaign — Budget Notes\n\n\"Hi Alex — can you sanity-check the print line items against what Corvid quoted? Thanks!\"\n\nYou're receiving this because someone shared a file with you on Brightline Drive.",
+      subject: "Dana Okafor shared \"Spring Campaign: Budget Notes\" with you",
+      body: "Dana Okafor (dana.okafor@brightline.example) has shared a document with you:\n\nSpring Campaign: Budget Notes\n\n\"Hi Alex, can you sanity-check the print line items against what Corvid quoted? Thanks!\"\n\nYou're receiving this because someone shared a file with you on Brightline Drive.",
       sentAt: "2026-03-05T16:48:00",
       links: [{ label: "Open in Brightline Drive", displayDestination: "https://drive.brightline.example/d/spring-campaign-budget-notes" }],
       attachments: [],
@@ -672,15 +689,16 @@ export const emailScenarios: AuthoredEmailScenario[] = [
     learningObjectives: ["Apply link inspection to legitimate notifications", "Use quick verification instead of guessing"],
     difficultyRationale: "Unexpected and resembles common lures; correct judgment requires inspecting the link and weighing context.",
     debrief: {
+      summary: "It's from Brightline's real drive, the link stays there, and it mentions work you actually did.",
       evidence: [
-        { cue: "Link stays on Brightline Drive", detail: "drive.brightline.example — the registered domain is brightline.example.", location: "link" },
+        { cue: "Link stays on Brightline Drive", detail: "drive.brightline.example: the registered domain is brightline.example.", location: "link" },
         { cue: "Real notification address", detail: "no-reply@drive.brightline.example is what Brightline Drive uses.", location: "sender" },
-        { cue: "Relevant request", detail: "Dana asks about the Corvid print quote — work you actually handled.", location: "body" },
+        { cue: "Relevant request", detail: "Dana asks about the Corvid print quote, which is work you actually handled.", location: "body" },
       ],
       cognitiveConcepts: [
         { name: "Verification is cheap", detail: "When uncertain, a 10-second check through a channel you trust beats guessing in either direction." },
       ],
-      verificationOutcome: { contactId: "dana-okafor", response: "Dana replies in chat: 'Yes! Just shared it — no rush.'" },
+      verificationOutcome: { contactId: "dana-okafor", response: "Dana replies in chat: 'Yes! Just shared it, no rush.'" },
     },
   },
 ];

@@ -11,7 +11,7 @@ export const lessons: AcademyLesson[] = [
   {
     id: "how-digital-deception-works",
     title: "How Digital Deception Works",
-    description: "The basic anatomy of a deceptive message — and why smart, careful people still fall for them.",
+    description: "The basic anatomy of a deceptive message, and why smart, careful people still fall for them.",
     skillTags: ["context-evaluation", "urgency", "authority"],
     difficulty: "beginner",
     estimatedMinutes: 6,
@@ -34,7 +34,7 @@ Nearly every deceptive message combines three things:
 
 - **A believable disguise.** The message borrows the identity of someone you trust: your employer, your bank, a delivery company, a family member.
 - **A reason to act now.** A deadline, a threat, a prize, or an emergency gives you a reason to skip your usual checks.
-- **A specific action.** There is always something the sender needs you to do — and that action is where the harm happens.
+- **A specific action.** There is always something the sender needs you to do, and that action is where the harm happens.
 
 > If you can identify the action a message wants you to take, you can ask the most useful question in security: "What would happen if this message were fake and I did it anyway?"
 
@@ -48,7 +48,7 @@ Example: A message that says "Your account will be closed in 24 hours" isn't try
 
 It's tempting to think the safest person is the one who trusts nothing. But treating every message as an attack has real costs: missed paychecks, ignored security alerts, frustrated colleagues, and eventually alarm fatigue, where people stop paying attention altogether.
 
-HumanFirewall's goal is to help you tell the difference — to trust real messages appropriately and catch fake ones reliably. In the language of decision science, we want to improve your discrimination, not just shift your bias toward saying "suspicious."
+HumanFirewall's goal is to help you tell the difference: to trust real messages appropriately and catch fake ones reliably. In the language of decision science, we want to improve your discrimination, not just shift your bias toward saying "suspicious."
 
 ## A simple habit
 
@@ -84,7 +84,7 @@ The rest of the Academy explores each of these in depth.`,
     ],
     content: `## The name is not the sender
 
-Every email has two parts in the "From" line: a display name ("Priya Natarajan") and an address (priya.natarajan@brightline.example). The display name can be set to anything by whoever sends the message. Only the address — and especially the domain after the @ — carries meaningful information.
+Every email has two parts in the "From" line: a display name ("Priya Natarajan") and an address (priya.natarajan@brightline.example). The display name can be set to anything by whoever sends the message. Only the address, and especially the domain after the @, carries meaningful information.
 
 On phones, many mail apps show only the display name. Tapping or expanding the sender reveals the address.
 
@@ -92,9 +92,9 @@ On phones, many mail apps show only the display name. Tapping or expanding the s
 
 The domain is everything after the @ sign. For organizations, it usually matches their website.
 
-- dana.okafor@**brightline.example** — Brightline's real domain
-- billing@**corvidprint.example** — the vendor's real domain
-- priya.natarajan.office@**mailbox.example** — a free webmail account anyone can create
+- dana.okafor@**brightline.example**: Brightline's real domain
+- billing@**corvidprint.example**: the vendor's real domain
+- priya.natarajan.office@**mailbox.example**: a free webmail account anyone can create
 
 ## Lookalike techniques
 
@@ -109,7 +109,7 @@ Example: When reading quickly, "corvidprlnt" and "corvidprint" look nearly ident
 
 ## A correct address isn't a guarantee
 
-If an attacker takes over a real account, messages come from the genuine address. A correct sender rules out impersonation — it doesn't rule out compromise. If a familiar contact makes an unusual request, especially one involving sign-ins or money, confirm it through another channel.
+If an attacker takes over a real account, messages come from the genuine address. A correct sender rules out impersonation, but it doesn't rule out compromise. If a familiar contact makes an unusual request, especially one involving sign-ins or money, confirm it through another channel.
 
 > Sender verification answers "Is this address who it claims to be?" Independent verification answers "Did this person actually send this request?"
 
@@ -149,13 +149,13 @@ On a computer, hovering over a link usually shows the destination in the corner 
 
 A web address like https://benefits.brightline.example/enrollment has a structure:
 
-- **https://** — the protocol. The "s" means the connection is encrypted, but it says nothing about who runs the site. Fake sites use https too.
-- **benefits.brightline.example** — the hostname. The part that matters most is the registered domain: the name just before the ending. Here, that's **brightline.example**.
-- **/enrollment** — the path: which page on that site.
+- **https://**: the protocol. The "s" means the connection is encrypted, but it says nothing about who runs the site. Fake sites use https too.
+- **benefits.brightline.example**: the hostname. The part that matters most is the registered domain: the name just before the ending. Here, that's **brightline.example**.
+- **/enrollment**: the path, meaning which page on that site.
 
 The owner of a registered domain can put any words to its left. That's the trick behind addresses like:
 
-Example: https://brightline.example.payroll-verify.example/signin — it starts with "brightline.example", but reading right to left, the registered domain is **payroll-verify.example**. Brightline doesn't control it.
+Example: https://brightline.example.payroll-verify.example/signin starts with "brightline.example", but reading right to left, the registered domain is **payroll-verify.example**. Brightline doesn't control it.
 
 ## Common link tricks
 
@@ -164,7 +164,7 @@ Example: https://brightline.example.payroll-verify.example/signin — it starts 
 - **Hidden destinations:** link shorteners and buttons that hide the real address.
 - **Sign-in pages:** a link that leads to a page asking for your password, especially when you weren't trying to sign in.
 
-> The safest link is the one you don't need. If a message asks you to sign in or pay, go to the site yourself — by typing the address or using an app you already trust.
+> The safest link is the one you don't need. If a message asks you to sign in or pay, go to the site yourself, by typing the address or using an app you already trust.
 
 ## Legitimate links are normal
 
@@ -179,7 +179,7 @@ Many real emails contain links. A newsletter linking to the organization's own s
   {
     id: "decisions-under-time-pressure",
     title: "Making Decisions Under Time Pressure",
-    description: "Deadlines, threats and emergencies change how we think. Learn to recognize manufactured urgency — and genuine deadlines.",
+    description: "Deadlines, threats and emergencies change how we think. Learn to recognize manufactured urgency, and genuine deadlines.",
     skillTags: ["urgency"],
     difficulty: "intermediate",
     estimatedMinutes: 7,
@@ -192,7 +192,7 @@ Many real emails contain links. A newsletter linking to the organization's own s
     ],
     content: `## Why urgency works
 
-When we feel rushed, we rely more on quick impressions and less on careful checking. That's usually efficient — most daily decisions don't need deep analysis. Deceptive messages exploit this by attaching a cost to waiting: an account closure, a penalty, a missed prize, someone in danger.
+When we feel rushed, we rely more on quick impressions and less on careful checking. That's usually efficient, because most daily decisions don't need deep analysis. Deceptive messages exploit this by attaching a cost to waiting: an account closure, a penalty, a missed prize, someone in danger.
 
 Strong emotions, especially fear and worry for others, narrow attention further. In that state, the question in our heads shifts from "Is this real?" to "How do I fix this fast?"
 
@@ -213,11 +213,11 @@ Very few legitimate requests are truly so urgent that you can't take two minutes
 - Who could I check this with right now?
 - Is the urgency coming from the situation, or only from this message?
 
-> HumanFirewall's simulator never uses a timer. Building judgment requires room to think — and real life almost always gives you that room, even when a message says otherwise.
+> HumanFirewall's simulator never uses a timer. Building judgment requires room to think, and real life almost always gives you that room, even when a message says otherwise.
 
 ## Family emergencies
 
-Messages claiming a relative is stranded, arrested or hurt are especially powerful because they combine urgency with love. They often ask for secrecy ("Don't tell Mom"), which cuts you off from the quickest confirmation. Calling the person on a number you already have — or another family member — usually resolves it in minutes.`,
+Messages claiming a relative is stranded, arrested or hurt are especially powerful because they combine urgency with love. They often ask for secrecy ("Don't tell Mom"), which cuts you off from the quickest confirmation. Calling the person on a number you already have (or another family member) usually resolves it in minutes.`,
     takeaways: [
       "Urgency pushes us toward fast, less careful thinking.",
       "Real deadlines are pre-announced and often have a safe default; fake ones punish waiting.",
@@ -231,7 +231,7 @@ Messages claiming a relative is stranded, arrested or hurt are especially powerf
   {
     id: "authority-and-trust",
     title: "Understanding Authority and Trust",
-    description: "Why requests from bosses, officials and institutions are hard to question — and how to question them politely.",
+    description: "Why requests from bosses, officials and institutions are hard to question, and how to question them politely.",
     skillTags: ["authority"],
     difficulty: "intermediate",
     estimatedMinutes: 7,
@@ -243,7 +243,7 @@ Messages claiming a relative is stranded, arrested or hurt are especially powerf
     ],
     content: `## Authority is a shortcut
 
-In most workplaces and communities, following reasonable requests from people in charge is the right thing to do. That habit is efficient and socially important. Deceptive messages borrow authority — a director, an IT department, a government office, a bank — because it makes questioning feel inappropriate.
+In most workplaces and communities, following reasonable requests from people in charge is the right thing to do. That habit is efficient and socially important. Deceptive messages borrow authority (a director, an IT department, a government office, a bank) because it makes questioning feel inappropriate.
 
 ## Warning signs: authority plus a bypass
 
@@ -254,7 +254,7 @@ Authority by itself isn't a red flag. The warning sign is authority used to skip
 - Saying they can't be reached by phone right now
 - Asking you to break a policy "just this once"
 
-Example: A message from the "Director" asking you to buy gift cards and send photos of the codes, while "stuck in meetings," combines all four. A real director asking you to review slides before a meeting — from their real address, with no pressure — combines none.
+Example: A message from the "Director" asking you to buy gift cards and send photos of the codes, while "stuck in meetings," combines all four. A real director asking you to review slides before a meeting, from their real address and with no pressure, combines none.
 
 ## Legitimate authority welcomes verification
 
@@ -266,9 +266,9 @@ Real leaders and institutions expect important requests to be checked. Many orga
 
 Questioning authority can feel uncomfortable. A few phrases that work:
 
-- "Just confirming this is you — I got an unusual request by email."
+- "Just confirming this is you. I got an unusual request by email."
 - "Our process is to verify payment changes by phone, so I'm calling the number we have on file."
-- "Happy to help — I'll check in with Finance first."
+- "Happy to help! I'll check in with Finance first."
 
 Most people appreciate the care. If someone becomes angry that you want to verify, that itself is useful information.`,
     takeaways: [
@@ -300,16 +300,16 @@ Some information works like a key. With it, someone can sign in as you, spend yo
 
 - **Passwords and verification codes** (including one-time codes sent by text or an authenticator app)
 - **Payment details:** card number, expiry date, security code, bank account and routing numbers
-- **Identity details:** date of birth, government ID numbers, home address — especially in combination
+- **Identity details:** date of birth, government ID numbers, home address, especially in combination
 - **PINs and security-question answers**
 
 ## Rules worth memorizing
 
 - No legitimate organization needs your password by email, text or phone.
-- Verification codes are for you to type into a site you opened yourself — never to read out or forward.
+- Verification codes are for you to type into a site you opened yourself, never to read out or forward.
 - Changes to where money goes (bank details, direct deposit) should always be confirmed through a known channel.
 
-Example: A $1.99 "redelivery fee" seems harmless. But paying it on an unfamiliar site means typing your full card number, expiry date and security code — enough for much larger charges.
+Example: A $1.99 "redelivery fee" seems harmless. But paying it on an unfamiliar site means typing your full card number, expiry date and security code. That's enough for much larger charges.
 
 ## Combinations matter
 
@@ -323,11 +323,11 @@ Mistakes happen, and acting quickly reduces harm:
 - **Card details:** call your bank using the number on your card.
 - **At work:** tell IT right away. Fast reporting protects everyone, and good organizations don't punish honest reporting.
 
-> In HumanFirewall, nothing you type ever leaves your browser, and the simulator never asks for real information. If any message — anywhere — asks for real credentials during "training," stop.`,
+> In HumanFirewall, nothing you type ever leaves your browser, and the simulator never asks for real information. If any message anywhere asks for real credentials during "training," stop.`,
     takeaways: [
       "Passwords, codes, payment details and identity combinations are keys to your accounts.",
       "Legitimate organizations don't ask for passwords or codes by message.",
-      "If you've shared something, act quickly and report it — that's the responsible move.",
+      "If you've shared something, act quickly and report it. That's the responsible move.",
     ],
     sources: [SOURCES.ftcPhishing, SOURCES.ftcScams, SOURCES.cisaSow],
   },
@@ -380,7 +380,7 @@ Verification takes a little time, so use it where it matters most:
 
 ## Verification works both ways
 
-Verification doesn't only catch scams — it confirms real messages, too. An unexpected document share from a colleague, a security alert, or an unusual request from your manager can all be confirmed in seconds. That means you can act on legitimate messages with confidence instead of ignoring them.`,
+Verification doesn't only catch scams. It confirms real messages, too. An unexpected document share from a colleague, a security alert, or an unusual request from your manager can all be confirmed in seconds. That means you can act on legitimate messages with confidence instead of ignoring them.`,
     takeaways: [
       "Verify through a channel that existed before the message and that the message doesn't control.",
       "Never verify using contact details supplied by the suspicious message.",
@@ -414,7 +414,7 @@ The **hit rate** is the proportion of fraudulent messages you flagged. The **fal
 
 ## Why accuracy alone can mislead
 
-Imagine someone who flags every single message. Their hit rate is 100% — they catch every scam. But their false alarm rate is also 100%: they reject every real message. They haven't learned to tell the difference at all; they've just decided to say "suspicious" every time.
+Imagine someone who flags every single message. Their hit rate is 100%, so they catch every scam. But their false alarm rate is also 100%: they reject every real message. They haven't learned to tell the difference at all; they've just decided to say "suspicious" every time.
 
 Signal Detection Theory (SDT), developed in psychophysics and widely used in psychology and medicine, separates these two things.
 
@@ -431,7 +431,7 @@ The formulas use Z, the inverse of the standard normal cumulative distribution:
 >
 > c = −½ × [Z(hit rate) + Z(false alarm rate)]
 
-Example: Hit rate 0.80 and false alarm rate 0.20 give Z(0.80) ≈ 0.84 and Z(0.20) ≈ −0.84, so d′ ≈ 1.68 and c = 0. Now suppose the same person becomes more suspicious: hit rate 0.93, false alarm rate 0.50. That gives d′ ≈ 1.48 and c ≈ −0.74. They catch more scams, but their ability to discriminate hasn't improved — they've mostly shifted their threshold.
+Example: Hit rate 0.80 and false alarm rate 0.20 give Z(0.80) ≈ 0.84 and Z(0.20) ≈ −0.84, so d′ ≈ 1.68 and c = 0. Now suppose the same person becomes more suspicious: hit rate 0.93, false alarm rate 0.50. That gives d′ ≈ 1.48 and c ≈ −0.74. They catch more scams, but their ability to discriminate hasn't improved. They've mostly shifted their threshold.
 
 ## Handling perfect scores
 
@@ -439,7 +439,7 @@ If you flag 100% of scams, Z(1) is infinite. HumanFirewall uses the log-linear c
 
 ## Read your numbers cautiously
 
-With only a handful of messages, these estimates are unstable — one decision can change them a lot. HumanFirewall waits until you've seen both legitimate and fraudulent messages before showing d′ and c, and labels small-sample estimates clearly. These are measures of performance on a training task, not assessments of you as a person.`,
+With only a handful of messages, these estimates are unstable, and one decision can change them a lot. HumanFirewall waits until you've seen both legitimate and fraudulent messages before showing d′ and c, and labels small-sample estimates clearly. These are measures of performance on a training task, not assessments of you as a person.`,
     takeaways: [
       "Hit rate and false alarm rate must be considered together.",
       "d′ measures discrimination; c measures your tendency to flag or trust.",

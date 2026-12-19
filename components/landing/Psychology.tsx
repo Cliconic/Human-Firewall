@@ -3,9 +3,9 @@ import { Reveal } from "./Reveal";
 
 const CONCEPTS = [
   { n: "i.", title: "Attention is limited", body: "We can't scrutinize everything. Deceptive messages are built to blend into the hundreds of routine ones we skim each week." },
-  { n: "ii.", title: "Authority bias", body: "Requests that appear to come from a boss, a bank or an agency feel harder to question — so attackers borrow their names." },
+  { n: "ii.", title: "Authority bias", body: "Requests that appear to come from a boss, a bank or an agency feel harder to question, so attackers borrow their names." },
   { n: "iii.", title: "Time pressure", body: "Deadlines and threats push us from slow, deliberate checking toward fast, intuitive reactions." },
-  { n: "iv.", title: "Uncertainty", body: "Most messages aren't obviously real or fake. Good judgment means knowing when you don't know — and verifying." },
+  { n: "iv.", title: "Uncertainty", body: "Most messages aren't obviously real or fake. Good judgment means knowing when you don't know, and verifying." },
   { n: "v.", title: "Decision-making", body: "Every choice trades two kinds of error: trusting a fake, or rejecting something real. Both have costs." },
 ];
 
@@ -55,7 +55,7 @@ export function Psychology() {
                 <div className="torn-fragment bg-ink p-6 text-paper">
                   <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper/60">Key idea</p>
                   <p className="mt-2 font-serif text-2xl leading-tight">
-                    Better security education improves <em className="text-signal">discrimination</em> — not just suspicion.
+                    Better security education improves <em className="text-signal">discrimination</em>, not just suspicion.
                   </p>
                 </div>
               </Reveal>
@@ -76,7 +76,7 @@ export function Psychology() {
               c = −½ [Z(H) + Z(F)]
             </Note>
             <Note className="bottom-16 left-6 text-base text-ink-soft" rotate={-2} delay={0.45}>
-              criterion — the tendency to flag vs. trust
+              criterion: the tendency to flag vs. trust
             </Note>
             <Note className="bottom-0 right-0 text-lg sm:text-xl" rotate={2} delay={0.5}>
               P(fraud | cue) = P(cue | fraud)·P(fraud) / P(cue)
@@ -90,7 +90,7 @@ export function Psychology() {
         </div>
 
         <p className="mt-16 max-w-3xl border-l-2 border-signal pl-4 text-sm leading-relaxed text-ink-soft">
-          These are well-established concepts from cognitive psychology and decision science. HumanFirewall uses them to explain your decisions — not to diagnose you. Your learning profile describes performance on training tasks, never personality.
+          These are well-established concepts from cognitive psychology and decision science. HumanFirewall uses them to explain your decisions, not to diagnose you. Your learning profile describes performance on training tasks, never personality.
         </p>
       </div>
     </section>

@@ -43,6 +43,10 @@ describe("scenario library", () => {
       expect(s.explanation.length).toBeGreaterThan(40);
       expect(s.safeAction.length).toBeGreaterThan(10);
       expect(s.debrief.evidence.length).toBeGreaterThan(0);
+      // The takeaway is one short sentence in plain language.
+      expect(s.debrief.summary.length, `${s.id}: summary`).toBeGreaterThan(20);
+      expect(s.debrief.summary.length, `${s.id}: summary too long`).toBeLessThanOrEqual(140);
+      expect(s.debrief.summary, `${s.id}: em dash`).not.toMatch(/\u2014/);
       expect(s.debrief.cognitiveConcepts.length).toBeGreaterThan(0);
       expect(contactIds.has(s.debrief.verificationOutcome.contactId), `${s.id}: unknown contact`).toBe(true);
       expect(s.content.subject.length).toBeGreaterThan(0);

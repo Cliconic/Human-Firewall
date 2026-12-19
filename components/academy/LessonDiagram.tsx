@@ -15,7 +15,7 @@ export function LessonDiagram({ kind }: { kind: NonNullable<AcademyLesson["diagr
   switch (kind) {
     case "deception-anatomy":
       return frame(
-        "Fig. — Anatomy of a deceptive message",
+        "Figure: Anatomy of a deceptive message",
         <>
           {[
             { x: 20, t: "Disguise", s: "borrowed identity" },
@@ -46,7 +46,7 @@ export function LessonDiagram({ kind }: { kind: NonNullable<AcademyLesson["diagr
       );
     case "url-anatomy":
       return frame(
-        "Fig. — Reading a URL right to left",
+        "Figure: Reading a URL right to left",
         <>
           <text x={20} y={90} fontFamily="var(--font-mono)" fontSize={21} fill="#4a4d52">
             https://
@@ -70,7 +70,7 @@ export function LessonDiagram({ kind }: { kind: NonNullable<AcademyLesson["diagr
       );
     case "time-pressure":
       return frame(
-        "Fig. — Two kinds of deadline",
+        "Figure: Two kinds of deadline",
         <>
           <line x1={20} y1={110} x2={620} y2={110} stroke="#15171a" />
           <text x={20} y={60} fontFamily="var(--font-serif)" fontSize={22} fill="#15171a">Genuine</text>
@@ -82,13 +82,13 @@ export function LessonDiagram({ kind }: { kind: NonNullable<AcademyLesson["diagr
           <rect x={340} y={130} width={260} height={16} fill="#ff6333" fillOpacity={0.15} />
           <rect x={540} y={130} width={60} height={16} fill="#ff6333" />
           <text x={20} y={178} fontFamily="var(--font-hand)" fontSize={20} fill="#15171a">time to think ✓</text>
-          <text x={340} y={178} fontFamily="var(--font-hand)" fontSize={20} fill="#ff6333">&ldquo;act within 24 hours&rdquo; — pause anyway</text>
+          <text x={340} y={178} fontFamily="var(--font-hand)" fontSize={20} fill="#ff6333">&ldquo;act within 24 hours&rdquo;? Pause anyway</text>
         </>,
         "Comparison of genuine deadlines, which leave time and a safe default, with manufactured urgency.",
       );
     case "verification-loop":
       return frame(
-        "Fig. — Verify outside the message",
+        "Figure: Verify outside the message",
         <>
           <rect x={30} y={70} width={150} height={80} fill="none" stroke="#15171a" />
           <text x={50} y={115} fontFamily="var(--font-serif)" fontSize={22}>Message</text>
@@ -104,7 +104,7 @@ export function LessonDiagram({ kind }: { kind: NonNullable<AcademyLesson["diagr
       );
     case "sdt":
       return frame(
-        "Fig. — Two overlapping distributions (hypothetical)",
+        "Figure: Two overlapping distributions (hypothetical)",
         <>
           <path d="M20 180 C 120 180 140 40 200 40 S 280 180 380 180" fill="none" stroke="#15171a" strokeWidth={2} />
           <path d="M240 180 C 340 180 360 40 420 40 S 500 180 600 180" fill="none" stroke="#ff6333" strokeWidth={2} />

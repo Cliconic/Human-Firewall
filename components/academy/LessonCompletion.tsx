@@ -22,7 +22,7 @@ export function LessonCompletion({ lesson, next }: { lesson: AcademyLesson; next
           onClick={() => update((p) => (done ? markLessonIncomplete(p, lesson.id) : markLessonComplete(p, lesson.id)))}
           className={`mt-3 inline-flex h-11 items-center gap-2 rounded-full px-5 font-medium transition-colors ${done ? "bg-verified text-ink" : "bg-ink text-paper hover:bg-black"}`}
         >
-          <Check className="size-4" aria-hidden /> {done ? "Completed — undo" : "Mark as complete"}
+          <Check className="size-4" aria-hidden /> {done ? "Completed (undo)" : "Mark as complete"}
         </button>
         <p className="mt-3 text-xs text-ink-soft" role="status">
           {done ? "Saved to your local learning profile." : "Completion is saved in this browser only."}

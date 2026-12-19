@@ -21,11 +21,11 @@ const QUESTIONS = [
 
 const FOUNDATIONS = [
   { name: "Signal Detection Theory", body: "A framework from psychophysics that separates the ability to distinguish two kinds of stimuli (sensitivity, d′) from the tendency to favor one response (criterion, c). Ideal for tasks where people judge messages as genuine or deceptive.", eq: "d′ = Z(H) − Z(F)" },
-  { name: "Cognitive biases & decision-making", body: "Systematic patterns — such as deference to authority or reliance on familiarity — that make fast judgments efficient but exploitable. Deceptive messages are often designed around them.", eq: "fast ≠ careful" },
+  { name: "Cognitive biases & decision-making", body: "Systematic patterns, such as deference to authority or reliance on familiarity, that make fast judgments efficient but exploitable. Deceptive messages are often designed around them.", eq: "fast ≠ careful" },
   { name: "Confidence calibration", body: "The match between how sure people feel and how often they are right. Well-calibrated learners know when to verify; overconfidence on misses is a specific training target.", eq: "gap = conf − acc" },
   { name: "Adaptive learning", body: "Systems that choose what a learner practices next based on their history. HumanFirewall v0.1 uses transparent rules; future versions may use statistical models.", eq: "next = f(history)" },
   { name: "Item Response Theory", body: "Psychometric models that place item difficulty and person ability on a common scale, e.g. P(correct) = 1 / (1 + e^−(θ − b)). A candidate approach for calibrating scenario difficulty.", eq: "P = σ(θ − b)" },
-  { name: "Monte Carlo simulation", body: "Using many randomized synthetic runs to study how an algorithm behaves under stated assumptions — useful for comparing recommendation strategies before involving people.", eq: "E[x] ≈ (1/N) Σ xᵢ" },
+  { name: "Monte Carlo simulation", body: "Using many randomized synthetic runs to study how an algorithm behaves under stated assumptions. Useful for comparing recommendation strategies before involving people.", eq: "E[x] ≈ (1/N) Σ xᵢ" },
   { name: "Transfer of learning", body: "Whether skills practiced in one setting carry over to new ones. The central open question for any simulator: does practice on fictional messages improve real-world judgment?", eq: "sim → real ?" },
 ];
 
@@ -58,7 +58,7 @@ export default function ResearchPage() {
               </div>
               <div className="self-end">
                 <p className="text-lg leading-relaxed text-ink-soft">
-                  HumanFirewall sits where cybersecurity meets computational cognitive science. This page lays out our foundations and our questions — and is explicit that <strong className="text-ink">no studies have been conducted yet</strong>.
+                  HumanFirewall sits where cybersecurity meets computational cognitive science. This page lays out our foundations and our questions, and is explicit that <strong className="text-ink">no studies have been conducted yet</strong>.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {(["established", "proposed", "planned", "illustrative", "future"] as const).map((s) => (
@@ -113,7 +113,7 @@ export default function ResearchPage() {
                 <li><span className="text-cream">Increase d′</span> and the curves separate: you can catch more scams <em>and</em> raise fewer false alarms. That&apos;s what learning should do.</li>
               </ul>
               <p className="mt-6 rounded-lg border border-line p-4 text-xs leading-relaxed text-faint">
-                Model: legitimate evidence ~ N(0, 1), fraudulent ~ N(d′, 1). Hit rate = 1 − Φ(t − d′); false-alarm rate = 1 − Φ(t); c = t − d′/2. Computed with the same functions (lib/scoring) that power the dashboard. Hypothetical — not measured human data.
+                Model: legitimate evidence ~ N(0, 1), fraudulent ~ N(d′, 1). Hit rate = 1 − Φ(t − d′); false-alarm rate = 1 − Φ(t); c = t − d′/2. Computed with the same functions (lib/scoring) that power the dashboard. Hypothetical, not measured human data.
               </p>
             </div>
             <div className="rounded-[14px] border border-line bg-obsidian-2 p-5 sm:p-7">

@@ -39,7 +39,7 @@ export function PerformanceAnalysis({ metrics, timeline }: { metrics: DetailedMe
         <Metric
           name="Scam detection rate (hit rate)"
           value={pct(metrics.hitRate)}
-          explain="Of the deceptive messages you judged, the share you reported as suspicious. Higher is better — but only alongside a low false alarm rate."
+          explain="Of the deceptive messages you judged, the share you reported as suspicious. Higher is better, but only alongside a low false alarm rate."
         />
         <Metric
           name="False alarm rate"
@@ -69,7 +69,7 @@ export function PerformanceAnalysis({ metrics, timeline }: { metrics: DetailedMe
       </div>
       {sdtAvailable && !metrics.sdtIsStable && (
         <p className="rounded-lg border border-line bg-graphite/50 p-4 text-sm leading-relaxed text-muted">
-          <span className="text-cream">Small sample.</span> You&apos;ve judged {metrics.sdt.signalTrials} deceptive and {metrics.sdt.noiseTrials} legitimate messages. With fewer than {stableTrialsPerCategory} of each, d′ and c can swing a lot from a single decision — read them as rough indications.
+          <span className="text-cream">Small sample.</span> You&apos;ve judged {metrics.sdt.signalTrials} deceptive and {metrics.sdt.noiseTrials} legitimate messages. With fewer than {stableTrialsPerCategory} of each, d′ and c can swing a lot from a single decision, so read them as rough indications.
         </p>
       )}
 

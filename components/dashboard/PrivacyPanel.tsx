@@ -13,7 +13,7 @@ export function PrivacyPanel() {
     <section id="privacy" aria-labelledby="privacy-title" className="scroll-mt-20 rounded-[14px] border border-line p-6">
       <h2 id="privacy-title" className="text-lg font-semibold text-cream">Your data stays here</h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-        Your training results, skill profile, completed lessons and display preferences are saved in this browser&apos;s local storage. Nothing is sent to a server — there are no accounts, analytics or tracking. Clearing your browser data, or the button below, erases it.
+        Your training results, skill profile, completed lessons and display preferences are saved in this browser&apos;s local storage. Nothing is sent to a server. There are no accounts, analytics or tracking. Clearing your browser data, or the button below, erases it.
       </p>
       <div className="mt-4 flex items-center gap-3">
         <Button variant="secondary" size="sm" onClick={() => setConfirming(true)}>

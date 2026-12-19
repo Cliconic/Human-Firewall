@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown, ExternalLink, FileText, Info, Paperclip, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import type { EmailContent, EvidenceLocation } from "@/lib/types";
 import { cn } from "@/components/ui/cn";
 import { addressDomain, avatarColor, formatMailDateLong, formatMailTime, initials } from "./format";
@@ -11,18 +11,28 @@ import { addressDomain, avatarColor, formatMailDateLong, formatMailTime, initial
  * styling and of any hint about whether the message is genuine.
  *
  * All links and attachments are inert: they reveal metadata, never navigate.
- * After a decision, `highlights` outlines the evidence locations with numbered markers.
+ * After a decision, `evidence` adds hoverable markers that explain each clue in place.
+ *
+ * Elements carry `data-anchor` attributes ("sender-details", "body-N", "link-N")
+ * so overlays such as the landing-page annotations can point at them.
  */
 export function EmailMessage({
   content,
   onAction,
-  highlights,
   compact = false,
+  bodyClassName,
+  evidence,
+  sideNotes = true,
 }: {
   content: EmailContent;
   onAction?: (action: string) => void;
-  highlights?: Partial<Record<EvidenceLocation, number[]>>;
   compact?: boolean;
+  /** Extra classes for the body and link blocks (e.g. to reserve room for annotations). */
+  bodyClassName?: string;
+  /** Post-decision clues per location, revealed by hovering/tapping a marker. */
+  evidence?: Partial<Record<EvidenceLocation, EvidenceNote[]>>;
+  /** Show the body's explanation beside it (needs free margin) rather than below it. */
+  sideNotes?: boolean;
 }) {
   const [senderOpen, setSenderOpen] = useState(false);
   const [hoverUrl, setHoverUrl] = useState<string | null>(null);
@@ -32,7 +42,7 @@ export function EmailMessage({
 
   return (
     <article className="surface-mail relative font-[family-name:var(--font-mail)] text-mail-text" aria-label={`Email: ${content.subject}`}>
-      <Highlight marks={highlights?.subject}>
+      <Highlight notes={evidence?.subject} placement="below">
         <h2 className={cn("font-semibold leading-snug tracking-[-0.01em]", compact ? "text-lg" : "text-[1.35rem]")}>{content.subject}</h2>
       </Highlight>
 
@@ -45,11 +55,12 @@ export function EmailMessage({
           {initials(content.senderName)}
         </div>
         <div className="min-w-0 flex-1">
-          <Highlight marks={highlights?.sender} inline>
+          <Highlight notes={evidence?.sender} placement="below" inline>
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-semibold">{content.senderName}</span>
               <button
                 type="button"
+                data-anchor="sender-details"
                 aria-expanded={senderOpen}
                 onClick={() => {
                   setSenderOpen((o) => !o);
@@ -84,17 +95,27 @@ export function EmailMessage({
         </time>
       </div>
 
-      <Highlight marks={highlights?.body}>
-        <div className={cn("whitespace-pre-line leading-relaxed", compact ? "mt-4 text-[0.92rem]" : "mt-6 text-[0.97rem]")}>{content.body}</div>
+      <div className={cn(compact ? "mt-4" : "mt-6", bodyClassName)}>
+      <Highlight notes={evidence?.body} placement={sideNotes ? "side" : "below"}>
+        <div className={cn("leading-relaxed [&>p+p]:mt-[1.625em]", compact ? "text-[0.92rem]" : "text-[0.97rem]")}>
+          {content.body.split(/\n{2,}/).map((para, i) => (
+            <p key={i} data-anchor={`body-${i}`} className="whitespace-pre-line">
+              {para}
+            </p>
+          ))}
+        </div>
       </Highlight>
+      </div>
 
       {content.links.length > 0 && (
-        <Highlight marks={highlights?.link}>
-          <div className="mt-5 flex flex-wrap gap-3">
+        <div className={cn("mt-5", bodyClassName)}>
+        <Highlight notes={evidence?.link} placement="above" inline>
+          <div className="flex flex-wrap gap-3">
             {content.links.map((link, i) => (
               <button
                 key={link.label}
                 type="button"
+                data-anchor={`link-${i}`}
                 onMouseEnter={() => {
                   setHoverUrl(link.displayDestination);
                   log(`hover-link:${i}`);
@@ -113,10 +134,11 @@ export function EmailMessage({
             ))}
           </div>
         </Highlight>
+        </div>
       )}
 
       {content.attachments.length > 0 && (
-        <Highlight marks={highlights?.attachment}>
+        <Highlight notes={evidence?.attachment} placement="above">
           <div className="mt-6 border-t border-mail-line pt-4">
             <p className="mb-2 flex items-center gap-1.5 text-[0.8rem] text-mail-muted">
               <Paperclip className="size-3.5" aria-hidden /> {content.attachments.length} attachment
@@ -202,19 +224,84 @@ function InspectPanel({ children, onClose }: { children: ReactNode; onClose: () 
   );
 }
 
-/** Post-decision evidence outline with numbered markers. Renders children unchanged when no marks. */
-function Highlight({ marks, children, inline = false }: { marks?: number[]; children: ReactNode; inline?: boolean }) {
-  if (!marks || marks.length === 0) return <>{children}</>;
-  return (
-    <div className={cn("relative rounded-md outline-2 outline-offset-4 outline-[#ff6333] outline-dashed", inline ? "inline-block" : "block")}>
-      {children}
-      <span className="absolute -right-3 -top-3 flex gap-1">
-        {marks.map((m) => (
-          <span key={m} className="grid size-5 place-items-center rounded-full bg-[#ff6333] font-mono text-[0.65rem] font-semibold text-[#0b0d10]">
-            {m}
-          </span>
-        ))}
-      </span>
-    </div>
-  );
+export interface EvidenceNote {
+  cue: string;
+  detail: string;
+}
+
+type Placement = "below" | "above" | "side";
+
+const POPOVER_POSITION: Record<Placement, string> = {
+  below: "left-0 top-full mt-3",
+  above: "left-0 bottom-full mb-3",
+  // Beside the block on wider screens (into the free margin), below it on narrow ones.
+  side: "right-0 top-full mt-3 md:left-full md:right-auto md:top-0 md:mt-0 md:ml-6",
+};
+
+/**
+ * Post-decision evidence outline. A pulsing marker reveals the explanation on
+ * hover, keyboard focus or tap. Renders children unchanged when there are no notes.
+ */
+export function Highlight({
+  notes,
+  placement = "below",
+  children,
+  inline = false,
+}: {
+  notes?: EvidenceNote[];
+  placement?: Placement;
+  children: ReactNode;
+  inline?: boolean;
+}) {
+  const [pinned, setPinned] = useState(false);
+  const id = useId();
+  if (notes && notes.length > 0) {
+    return (
+      <div
+        className={cn(
+          "group/spot relative rounded-md outline-2 outline-offset-4 outline-dashed outline-[#ff6333]/80 transition-[outline-color] hover:outline-[#ff6333]",
+          inline ? "inline-block" : "block",
+        )}
+        onMouseLeave={() => setPinned(false)}
+      >
+        {children}
+        <button
+          type="button"
+          aria-expanded={pinned}
+          aria-describedby={id}
+          aria-label={`Why this matters: ${notes.map((n) => n.cue).join(", ")}`}
+          onClick={() => setPinned((v) => !v)}
+          className={cn(
+            "absolute z-10 grid size-7 place-items-center rounded-full bg-[#ff6333] font-mono text-[0.8rem] font-bold text-[#0b0d10] shadow-[0_4px_14px_rgba(255,99,51,0.5)] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6333]",
+            // On short inline targets (a name, a link) sit just past the end so the text stays readable.
+            inline ? "-right-10 top-1/2 -translate-y-1/2" : "-right-3.5 -top-3.5",
+          )}
+        >
+          <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#ff6333]/60 group-hover/spot:hidden" />
+          <span className="relative">!</span>
+        </button>
+        <div
+          id={id}
+          role="tooltip"
+          className={cn(
+            "absolute z-20 w-72 max-w-[80vw] rounded-xl bg-[#0b0d10] p-4 text-left text-[#f3f0e7] shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)] transition-all duration-200",
+            POPOVER_POSITION[placement],
+            pinned
+              ? "visible translate-y-0 opacity-100"
+              : "invisible translate-y-1 opacity-0 group-focus-within/spot:visible group-focus-within/spot:translate-y-0 group-focus-within/spot:opacity-100 group-hover/spot:visible group-hover/spot:translate-y-0 group-hover/spot:opacity-100",
+          )}
+        >
+          <ul className="space-y-3">
+            {notes.map((n) => (
+              <li key={n.cue}>
+                <p className="text-[0.92rem] font-semibold text-[#ff8a63]">{n.cue}</p>
+                <p className="mt-1 text-[0.86rem] leading-snug text-[#f3f0e7]/85">{n.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+  return <>{children}</>;
 }

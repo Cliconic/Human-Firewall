@@ -8,12 +8,12 @@ import type { ResearchSource } from "@/lib/types";
 export const SOURCES = {
   nistPhishScale: {
     title: "NIST Phish Scale User Guide (NIST Technical Note 2276)",
-    authors: "Shanée Dawkins, Jody Jacobs — National Institute of Standards and Technology",
+    authors: "Shanée Dawkins, Jody Jacobs, National Institute of Standards and Technology",
     year: 2023,
     url: "https://csrc.nist.gov/pubs/tn/2276/final",
   },
   ftcScams: {
-    title: "Scams — Consumer Advice",
+    title: "Scams: Consumer Advice",
     authors: "Federal Trade Commission",
     year: 2024,
     url: "https://consumer.ftc.gov/scams",

@@ -16,13 +16,13 @@ const STATUS_COLOR: Record<string, string> = {
 
 /**
  * Skill profile: radar chart plus an equivalent accessible table.
- * Unassessed skills are plotted at 0 but labelled explicitly — they are NOT low scores.
+ * Unassessed skills are plotted at 0 but labelled explicitly. They are NOT low scores.
  */
 export function SkillProfile({ skills }: { skills: SkillPerformance[] }) {
   const data = skills.map((s) => {
     const status = getSkillStatus(s);
     return {
-      skill: SKILL_LABELS[s.skillId].short + (status === "unassessed" ? " (—)" : ""),
+      skill: SKILL_LABELS[s.skillId].short + (status === "unassessed" ? " (not yet)" : ""),
       value: status === "unassessed" ? 0 : Math.round(s.proficiency * 100),
     };
   });
@@ -39,7 +39,7 @@ export function SkillProfile({ skills }: { skills: SkillPerformance[] }) {
           </RadarChart>
         </ResponsiveContainer>
         <figcaption className="text-center font-mono text-[0.65rem] uppercase tracking-[0.12em] text-faint">
-          Observed accuracy per skill · (—) = not yet practiced
+          Observed accuracy per skill · (not yet) = not practiced yet
         </figcaption>
       </figure>
       <div className="overflow-x-auto">
@@ -63,8 +63,8 @@ export function SkillProfile({ skills }: { skills: SkillPerformance[] }) {
                     {SKILL_LABELS[s.skillId].label}
                   </th>
                   <td className="py-2.5 pr-3 font-mono text-muted">{s.attempts}</td>
-                  <td className="py-2.5 pr-3 font-mono">{s.attempts ? `${pct(s.proficiency)} (${s.correctAttempts}/${s.attempts})` : "—"}</td>
-                  <td className="py-2.5 pr-3 font-mono text-muted">{s.confidence === null ? "—" : pct(s.confidence)}</td>
+                  <td className="py-2.5 pr-3 font-mono">{s.attempts ? `${pct(s.proficiency)} (${s.correctAttempts}/${s.attempts})` : "Not yet"}</td>
+                  <td className="py-2.5 pr-3 font-mono text-muted">{s.confidence === null ? "n/a" : pct(s.confidence)}</td>
                   <td className={cn("py-2.5 text-xs", STATUS_COLOR[status])}>{SKILL_STATUS_LABELS[status]}</td>
                 </tr>
               );
@@ -72,7 +72,7 @@ export function SkillProfile({ skills }: { skills: SkillPerformance[] }) {
           </tbody>
         </table>
         <p className="mt-3 text-xs leading-relaxed text-faint">
-          A skill is credited whenever a message that relies on it is judged. These are performance measures on training tasks — not psychological or clinical assessments. With fewer than 3 attempts, a skill is marked as too early to tell.
+          A skill is credited whenever a message that relies on it is judged. These are performance measures on training tasks, not psychological or clinical assessments. With fewer than 3 attempts, a skill is marked as too early to tell.
         </p>
       </div>
     </div>

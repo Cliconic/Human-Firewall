@@ -1,12 +1,12 @@
-# HumanFirewall — Product
+# HumanFirewall: Product
 
 ## Vision
 
-A free, private "flight simulator for digital deception" that helps anyone build real-world digital judgment: practicing realistic decisions safely, understanding mistakes through cognitive science, and receiving personalized learning — grounded in transparent mathematics rather than fear.
+A free, private "flight simulator for digital deception" that helps anyone build real-world digital judgment: practicing realistic decisions safely, understanding mistakes through cognitive science, and receiving personalized learning, grounded in transparent mathematics rather than fear.
 
 The core educational claim: **good security education improves discrimination** between legitimate and deceptive communications. It should not merely make people more suspicious, because blanket suspicion has real costs (missed work, ignored genuine alerts, alarm fatigue).
 
-## Target audiences (intended — not current partners)
+## Target audiences (intended, not current partners)
 
 - Students and teenagers building their first account habits
 - Older adults (plain language, large text, no timers, family/finance scenarios)

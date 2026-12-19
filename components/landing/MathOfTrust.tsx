@@ -13,7 +13,7 @@ export function MathOfTrust() {
             Flagging everything isn&apos;t the same as getting better.
           </h2>
           <p className="mt-6 leading-relaxed text-muted">
-            Imagine someone who reports every message as suspicious. They catch every scam — and reject every real paycheck notice, security alert and message from a colleague.
+            Imagine someone who reports every message as suspicious. They catch every scam, but they also reject every real paycheck notice, security alert and message from a colleague.
           </p>
           <p className="mt-4 leading-relaxed text-muted">
             Signal Detection Theory separates two things: how well you <span className="text-cream">tell real from fake</span> (sensitivity, d′) and where you <span className="text-cream">set your bar</span> (criterion, c). HumanFirewall&apos;s dashboard tracks both.

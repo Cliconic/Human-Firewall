@@ -118,7 +118,7 @@ export function SdtExplorer({
             <span className="font-mono font-feature-tnum">{threshold.toFixed(2)}</span>
           </label>
           <input id={ids.t} type="range" min={-2.5} max={5} step={0.05} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} className="mt-2 w-full accent-[#a3ffbf]" />
-          <p className={cn("mt-1 text-xs", label)}>Slide left to flag more messages. This trades misses for false alarms — it doesn&apos;t improve discrimination.</p>
+          <p className={cn("mt-1 text-xs", label)}>Slide left to flag more messages. This trades misses for false alarms. It doesn&apos;t improve discrimination.</p>
         </div>
       </div>
 

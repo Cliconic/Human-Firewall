@@ -70,7 +70,12 @@ export function isValidProfile(v: unknown): v is LearningProfile {
 }
 
 export function isValidPreferences(v: unknown): v is UserPreferences {
-  return isObj(v) && typeof v.largeText === "boolean" && typeof v.reducedMotion === "boolean";
+  return (
+    isObj(v) &&
+    typeof v.largeText === "boolean" &&
+    typeof v.reducedMotion === "boolean" &&
+    (v.soundEffects === undefined || typeof v.soundEffects === "boolean")
+  );
 }
 
 function isValidMessageState(v: unknown): v is MessageState {

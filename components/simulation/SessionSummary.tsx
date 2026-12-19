@@ -26,7 +26,7 @@ export function SessionSummary({
   const results = session.scenarioIds.flatMap((id) => (session.messages[id]?.result ? [session.messages[id]!.result!] : []));
   const m = calculateDetailedMetrics(results, scenarios);
   const recs = recommendLessons(profile, lessons, allScenarios);
-  const pct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
+  const pct = (v: number | null) => (v === null ? "n/a" : `${Math.round(v * 100)}%`);
   const correct = m.counts.hits + m.counts.correctRejections;
 
   return (
@@ -54,7 +54,7 @@ export function SessionSummary({
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-xs text-faint">Based on one short session — these numbers will move a lot as you practice more.</p>
+        <p className="mt-2 text-xs text-faint">Based on one short session. These numbers will move a lot as you practice more.</p>
 
         <div className="mt-10">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-faint">Review your decisions</p>

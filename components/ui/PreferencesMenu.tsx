@@ -49,7 +49,7 @@ export function PreferencesMenu({ className }: { className?: string }) {
         type="button"
         aria-expanded={open}
         aria-haspopup="true"
-        aria-label="Display preferences"
+        aria-label="Display and sound preferences"
         onClick={() => setOpen((o) => !o)}
         className="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-cream"
       >
@@ -57,7 +57,7 @@ export function PreferencesMenu({ className }: { className?: string }) {
       </button>
       {open && (
         <div className="absolute right-0 top-11 z-50 w-72 rounded-[var(--radius-lg)] border border-line-strong bg-graphite p-4 shadow-2xl shadow-black/50">
-          <p className="mb-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-faint">Display</p>
+          <p className="mb-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-faint">Display and sound</p>
           <Switch
             checked={preferences.largeText}
             onChange={(v) => setPreferences({ largeText: v })}
@@ -69,6 +69,12 @@ export function PreferencesMenu({ className }: { className?: string }) {
             onChange={(v) => setPreferences({ reducedMotion: v })}
             label="Reduce motion"
             hint="Stops background animation and transitions."
+          />
+          <Switch
+            checked={preferences.soundEffects !== false}
+            onChange={(v) => setPreferences({ soundEffects: v })}
+            label="Sound effects"
+            hint="Plays a chime when a message arrives or you answer."
           />
           <p className="mt-2 text-xs text-faint">Saved in this browser only.</p>
         </div>

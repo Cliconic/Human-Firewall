@@ -11,7 +11,7 @@
  */
 
 // ---------------------------------------------------------------------------
-// Core contracts (required fields are frozen — extend, don't modify)
+// Core contracts (required fields are frozen: extend, don't modify)
 // ---------------------------------------------------------------------------
 
 export interface Scenario {
@@ -50,7 +50,7 @@ export type SkillTag =
 
 /**
  * The user's top-level response to a message.
- * "verify" means "I'm unsure — I'll check through a trusted channel first".
+ * "verify" means "I'm unsure, so I'll check through a trusted channel first".
  * A verify decision is never itself scored as right or wrong; the user resolves
  * the scenario after the simulated verification workflow (see DecisionDetails).
  */
@@ -199,6 +199,8 @@ export type EvidenceLocation = "sender" | "subject" | "body" | "link" | "attachm
 
 /** Post-decision teaching material, kept separate from visible message content. */
 export interface ScenarioDebrief {
+  /** One plain sentence: the main reason this message is or isn't a scam. */
+  summary: string;
   /** Specific evidence cues, each tied to a part of the message. */
   evidence: { cue: string; detail: string; location: EvidenceLocation }[];
   cognitiveConcepts: { name: string; detail: string }[];
@@ -226,6 +228,8 @@ export interface VisibleEmailScenario {
 export interface UserPreferences {
   largeText: boolean;
   reducedMotion: boolean;
+  /** UI sound effects (arrival bell, answer chimes). Optional so older saved preferences stay valid; missing means on. */
+  soundEffects?: boolean;
 }
 
 export interface CalibrationBin {

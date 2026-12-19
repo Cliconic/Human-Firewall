@@ -1,6 +1,6 @@
 /**
  * Original editorial illustration: a halftone profile with a network of
- * "decision" nodes where the brain would be. Pure SVG — no stock imagery.
+ * "decision" nodes where the brain would be. Pure SVG, no stock imagery.
  */
 export function HalftoneHead({ className }: { className?: string }) {
   const nodes: [number, number][] = [

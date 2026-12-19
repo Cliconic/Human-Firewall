@@ -7,6 +7,9 @@ import type { AuthoredEmailScenario } from "@/lib/types";
 import { allScenarios, getScenario } from "@/data/scenarios";
 import { ALGORITHM_CONFIG } from "@/lib/learning/config";
 import { updateLearningProfile } from "@/lib/learning/profile";
+import { evaluateDecision } from "@/lib/scoring/outcome";
+import { fireConfettiFrom } from "@/components/ui/confetti";
+import { playCorrect, playIncorrect } from "@/components/ui/sound";
 import {
   createSession,
   selectSessionScenarios,
@@ -160,6 +163,16 @@ export function SimulationApp() {
     }
     setSession(finalState);
     if (result) update((p) => updateLearningProfile(p, result, selected));
+
+    // Answer feedback: a celebration for a correct call, a gentle tone for a miss.
+    // "Verify first" is neither right nor wrong, so it gets no sound.
+    const outcome = evaluateDecision(selected.isFraudulent, s.decision);
+    if (outcome.correct) {
+      fireConfettiFrom(document.activeElement);
+      void playCorrect();
+    } else if (outcome.outcome !== "unresolved") {
+      void playIncorrect();
+    }
   };
 
   const goNext = () => {
