@@ -2,11 +2,11 @@
 
 Status labels match the Research Lab: **Implemented**, **In progress**, **Planned**, **Future**.
 
-## v0.1 — Foundational prototype (Implemented)
+## v0.1: Foundational prototype (Implemented)
 
 Landing cold open · email Simulation Lab (18 scenarios) · local learning engine · SDT and calibration metrics · dashboard · Academy (8 lessons) · Research Lab · synthetic Python workspace · docs.
 
-## v0.2 — Hardening and content (Planned)
+## v0.2: Hardening and content (Planned)
 
 ### Joseph (app, simulation, frontend)
 - [ ] Playwright E2E tests for the core journey (cold open → session → dashboard → lesson → reset)
@@ -29,20 +29,20 @@ Landing cold open · email Simulation Lab (18 scenarios) · local learning engin
 - [ ] Content style guide (tone, reading level, non-shaming feedback)
 - [ ] Deploy a preview to Vercel (requires repo owner approval)
 
-## v0.3 — More channels (Future)
+## v0.3: More channels (Future)
 
 - SMS simulation (phone UI, short links shown inert)
 - Social and direct-message simulation
 - Voice-call transcript scenarios (no audio synthesis of real people)
 - Channel-agnostic metrics across channels
 
-## v0.4 — Adaptive learning (Future)
+## v0.4: Adaptive learning (Future)
 
 - Bayesian skill estimates (beta-binomial per skill) in place of raw proportions
 - Item difficulty estimated from (consented, aggregated) data. Requires ethics review.
 - Spaced repetition of misjudged patterns
 
-## v1.0 — Community (Future)
+## v1.0: Community (Future)
 
 - Educator and library workshop mode (offline-capable, no accounts)
 - Printable lesson cards

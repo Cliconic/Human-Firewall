@@ -8,7 +8,7 @@ const ITEMS = [
     n: "01",
     href: "/simulation",
     title: "Simulation Lab",
-    body: "A realistic, fictional email workspace. Open messages, expand sender details, inspect inert links and attachments, consult a trusted-contact directory, and decide — without a clock.",
+    body: "A realistic, fictional email workspace. Open messages, expand sender details, inspect inert links and attachments, consult a trusted-contact directory, and decide without a clock.",
     figure: "Inbox · message · decision",
     art: (
       <svg viewBox="0 0 240 140" className="h-full w-full" aria-hidden>
@@ -30,7 +30,7 @@ const ITEMS = [
     n: "02",
     href: "/dashboard",
     title: "Personalized learning",
-    body: "A transparent, rule-based engine updates a local skill profile after every decision and recommends what to practice next — with a plain-language reason for every suggestion.",
+    body: "A transparent, rule-based engine updates a local skill profile after every decision and recommends what to practice next, with a plain-language reason for every suggestion.",
     figure: "Skill profile · recommendations",
     art: (
       <svg viewBox="0 0 240 140" className="h-full w-full" aria-hidden>
@@ -45,7 +45,7 @@ const ITEMS = [
     n: "03",
     href: "/academy",
     title: "Academy",
-    body: "Short, accessible, research-informed lessons on sender identity, links, urgency, authority, sensitive information, verification — and the mathematics behind your dashboard.",
+    body: "Short, accessible, research-informed lessons on sender identity, links, urgency, authority, sensitive information, verification, and the mathematics behind your dashboard.",
     figure: "Lessons · references · takeaways",
     art: (
       <svg viewBox="0 0 240 140" className="h-full w-full" aria-hidden>
@@ -60,7 +60,7 @@ const ITEMS = [
     n: "04",
     href: "/research",
     title: "Research Lab",
-    body: "Proposed research questions, the scientific foundations behind them, and an interactive model of Signal Detection Theory — clearly separating established science from plans.",
+    body: "Proposed research questions, the scientific foundations behind them, and an interactive model of Signal Detection Theory, clearly separating established science from plans.",
     figure: "Models · questions · ethics",
     art: (
       <svg viewBox="0 0 240 140" className="h-full w-full" aria-hidden>
@@ -79,7 +79,7 @@ export function Platform() {
       <div className="relative z-[2] mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <FigLabel>Fig. 03 — Platform components</FigLabel>
+            <FigLabel>Fig. 03: Platform components</FigLabel>
             <h2 id="platform-title" className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-cream sm:text-5xl">
               Four instruments. One practice.
             </h2>

@@ -39,7 +39,7 @@ export function countOutcomes(results: DetailedSimulationResult[], scenarios: Sc
  * - Unresolved ("verify" with no final classification) results count toward
  *   totalAttempts but not toward accuracy or SDT metrics.
  * - Invalid confidence values (non-finite or outside 0–1) are excluded from averages.
- * - Every metric that is undefined for the available data is null — never NaN, Infinity or 0.
+ * - Every metric that is undefined for the available data is null, never NaN, Infinity or 0.
  */
 export function calculatePerformanceMetrics(
   results: DetailedSimulationResult[],

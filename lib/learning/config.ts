@@ -2,7 +2,7 @@
  * Central configuration for HumanFirewall's scoring and learning algorithms.
  *
  * Every threshold used by lib/scoring and lib/learning lives here, with the
- * reasoning behind it. These are transparent, hand-chosen defaults for v0.1 —
+ * reasoning behind it. These are transparent, hand-chosen defaults for v0.1,
  * NOT empirically fitted values. Changing them changes user-facing results, so
  * note the change in docs/ARCHITECTURE.md.
  */
@@ -28,7 +28,7 @@ export const ALGORITHM_CONFIG = {
   },
 
   learning: {
-    /** A skill with fewer attempts than this is "emerging" — too few observations to judge. */
+    /** A skill with fewer attempts than this is "emerging": too few observations to judge. */
     minAttemptsForSkillEstimate: 3,
     /** Observed proficiency strictly below this (with enough attempts) marks a skill as "needs practice". */
     weakSkillThreshold: 0.6,

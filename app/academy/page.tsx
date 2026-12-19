@@ -24,7 +24,7 @@ export default function AcademyPage() {
               The <em className="text-signal">Academy</em>
             </h1>
             <p className="text-lg leading-relaxed text-ink-soft">
-              Short lessons on how deception works and how good decisions get made — written in plain language, grounded in public guidance and decision science, and linked to what you practice in the simulator.
+              Short lessons on how deception works and how good decisions get made. Written in plain language, grounded in public guidance and decision science, and linked to what you practice in the simulator.
             </p>
           </div>
           <div className="mt-14">

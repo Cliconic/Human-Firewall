@@ -16,7 +16,7 @@ export const STORAGE_KEYS = {
   session: "humanfirewall:v1:session",
 } as const;
 
-export const DEFAULT_PREFERENCES: UserPreferences = { largeText: false, reducedMotion: false };
+export const DEFAULT_PREFERENCES: UserPreferences = { largeText: false, reducedMotion: false, soundEffects: true };
 
 /** Minimal Storage-like interface so tests can inject an in-memory store. */
 export interface KeyValueStore {
@@ -60,7 +60,7 @@ function writeJson(store: KeyValueStore | null, key: string, value: unknown): bo
     store.setItem(key, JSON.stringify(value));
     return true;
   } catch {
-    return false; // Quota exceeded or storage disabled — the app keeps working in memory.
+    return false; // Quota exceeded or storage disabled; the app keeps working in memory.
   }
 }
 
@@ -103,7 +103,7 @@ export function writeProfile(profile: LearningProfile, store: KeyValueStore | nu
 
 export function readPreferences(store: KeyValueStore | null = getBrowserStore()): UserPreferences {
   const { status, value } = readJson(store, STORAGE_KEYS.preferences);
-  return status === "ok" && isValidPreferences(value) ? value : DEFAULT_PREFERENCES;
+  return status === "ok" && isValidPreferences(value) ? { ...DEFAULT_PREFERENCES, ...value } : DEFAULT_PREFERENCES;
 }
 
 export function writePreferences(prefs: UserPreferences, store: KeyValueStore | null = getBrowserStore()): boolean {

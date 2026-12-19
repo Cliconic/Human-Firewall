@@ -7,7 +7,7 @@ const STAGES = [
   {
     n: "01",
     title: "Experience",
-    body: "Step into a realistic, fictional inbox. Inspect senders, links and attachments. Decide — or verify through a trusted channel. No timers.",
+    body: "Step into a realistic, fictional inbox. Inspect senders, links and attachments. Decide, or verify through a trusted channel. No timers.",
     glyph: (
       <svg viewBox="0 0 120 70" className="h-16 w-auto" aria-hidden>
         <rect x="1" y="1" width="118" height="68" rx="5" fill="none" stroke="currentColor" strokeOpacity="0.4" />
@@ -77,7 +77,7 @@ export function Manifesto() {
         </div>
 
         <div className="mt-24">
-          <FigLabel>Fig. 02 — How HumanFirewall works</FigLabel>
+          <FigLabel>Fig. 02: How HumanFirewall works</FigLabel>
           <ol className="relative mt-8 grid gap-0 border-y border-line md:grid-cols-3">
             {STAGES.map((s, i) => (
               <li key={s.n} className={`relative py-10 md:px-8 ${i > 0 ? "border-t border-line md:border-l md:border-t-0" : "md:pl-0"}`}>

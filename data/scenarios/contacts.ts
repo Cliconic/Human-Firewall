@@ -3,7 +3,7 @@ import type { TrustedContact } from "@/lib/types";
 /**
  * The simulated trusted-contact directory available inside the Simulation Lab.
  * Every entry represents a channel the fictional user already knew BEFORE the
- * message arrived (a phone extension, a number on a card, an official app) —
+ * message arrived (a phone extension, a number on a card, an official app),
  * never contact details supplied by the message itself.
  */
 export const trustedContacts: TrustedContact[] = [

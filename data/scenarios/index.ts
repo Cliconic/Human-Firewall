@@ -14,7 +14,7 @@ export function getScenario(id: string): AuthoredEmailScenario | undefined {
 /**
  * Strip ground truth and teaching material from a scenario so the
  * pre-decision UI physically cannot render it. (Client-side data is not
- * secret — this protects against accidental reveals, not determined users.)
+ * secret. This protects against accidental reveals, not determined users.)
  */
 export function toVisibleScenario(s: AuthoredEmailScenario): VisibleEmailScenario {
   return {

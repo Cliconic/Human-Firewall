@@ -53,9 +53,13 @@ describe("store read/write", () => {
     writeProfile(p, store);
     expect(readProfile(store).profile).toEqual(p);
 
-    expect(readPreferences(store)).toEqual({ largeText: false, reducedMotion: false });
+    expect(readPreferences(store)).toEqual({ largeText: false, reducedMotion: false, soundEffects: true });
     writePreferences({ largeText: true, reducedMotion: false }, store);
     expect(readPreferences(store).largeText).toBe(true);
+    // Preferences saved before the soundEffects field existed still load, with sound on.
+    expect(readPreferences(store).soundEffects).toBe(true);
+    writePreferences({ largeText: false, reducedMotion: false, soundEffects: false }, store);
+    expect(readPreferences(store).soundEffects).toBe(false);
 
     const session = createSession(["a", "b"]);
     writeSession(session, store);

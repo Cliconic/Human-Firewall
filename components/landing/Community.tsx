@@ -23,7 +23,7 @@ export function Community() {
               Digital judgment is a <em className="text-signal">public good.</em>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              Deception doesn&apos;t only target security professionals. HumanFirewall is being built to be free, private, and usable by anyone — from a teenager&apos;s first email account to a grandparent&apos;s banking app.
+              Deception doesn&apos;t only target security professionals. HumanFirewall is being built to be free, private, and usable by anyone, from a teenager&apos;s first email account to a grandparent&apos;s banking app.
             </p>
             <p className="mt-6 border-l-2 border-ink pl-4 text-sm leading-relaxed text-ink-soft">
               The audiences listed here are intended future applications of the project. They are not current partners or users.

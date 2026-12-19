@@ -7,7 +7,7 @@ import { cn } from "@/components/ui/cn";
 
 /**
  * Simulated trusted-contact directory. Only the contact relevant to the scenario
- * can confirm or refute it; others say they don't know — teaching that the
+ * can confirm or refute it; others say they don't know, teaching that the
  * right channel matters.
  */
 export function ContactDirectory({
@@ -37,7 +37,7 @@ export function ContactDirectory({
         </button>
       </div>
       <p className="px-4 pt-3 text-[0.8rem] text-mail-muted">
-        Channels you already had before this message arrived. Choose who could confirm it — nothing is actually sent.
+        Channels you already had before this message arrived. Choose who could confirm it. Nothing is actually sent.
       </p>
       <div className="grid gap-0 @lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <ul className="max-h-60 overflow-y-auto p-2 @lg:max-h-72">

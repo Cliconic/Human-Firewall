@@ -56,7 +56,7 @@ export function DecisionPanel({
             onClick={onVerify}
             className="flex flex-1 items-center justify-center gap-2 rounded-md border border-dashed border-mail-line px-4 py-2.5 text-[0.9rem] text-mail-muted hover:bg-mail-hover hover:text-mail-text"
           >
-            <BookUser className="size-4" aria-hidden /> {hasVerified ? "Check with someone else" : "Not sure — verify first"}
+            <BookUser className="size-4" aria-hidden /> {hasVerified ? "Check with someone else" : "Not sure? Verify first"}
           </button>
         )}
       </div>

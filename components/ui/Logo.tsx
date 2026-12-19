@@ -2,7 +2,7 @@ import { cn } from "./cn";
 
 /**
  * HumanFirewall mark: a wall of digital cells (the firewall) in which one cell
- * is the human — a deliberate, lighter brick in the defensive layer.
+ * is the human: a deliberate, lighter brick in the defensive layer.
  */
 export function LogoMark({ className, title = "HumanFirewall" }: { className?: string; title?: string }) {
   const rows = [

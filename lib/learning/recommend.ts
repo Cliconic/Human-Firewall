@@ -43,10 +43,10 @@ function recentMisses(profile: LearningProfile, scenarios: Scenario[]): Scenario
 
 /**
  * Rank unfinished lessons. Deterministic tiered rules (highest first):
- *   4 — recommended by a scenario the user recently misclassified
- *   3 — teaches a skill with enough attempts and low observed accuracy
- *   2 — teaches a skill the user hasn't practiced (or has too few attempts in)
- *   1 — everything else (reinforcement / next in curriculum)
+ *   4: recommended by a scenario the user recently misclassified
+ *   3: teaches a skill with enough attempts and low observed accuracy
+ *   2: teaches a skill the user hasn't practiced (or has too few attempts in)
+ *   1: everything else (reinforcement / next in curriculum)
  * Ties: more matching weak skills, then beginner-first, then curriculum order.
  *
  * `scenarios` is optional; without it, missed-scenario rules are skipped.
@@ -155,7 +155,7 @@ export function recommendNextScenarios(
       let tier: number = priority.reinforcement;
       let reason = "A new message to keep your judgment sharp.";
       if (seen) {
-        reason = "You misjudged this message before — try it again with fresh eyes.";
+        reason = "You misjudged this message before. Try it again with fresh eyes.";
       } else if (weakTags.length) {
         tier = priority.weakSkill;
         reason = `Practices ${labelList(weakTags)}, where your recent results were lower.`;

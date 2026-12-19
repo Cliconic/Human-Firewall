@@ -54,7 +54,7 @@ export default async function LessonPage({ params }: { params: Promise<{ lessonI
               <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-soft">You will learn to</p>
               <ul className="mt-3 space-y-2 text-[0.95rem] leading-snug">
                 {lesson.learningObjectives.map((o) => (
-                  <li key={o}>— {o}</li>
+                  <li key={o} className="flex gap-2"><span aria-hidden className="text-signal">•</span><span>{o}</span></li>
                 ))}
               </ul>
               <p className="mt-4 flex flex-wrap gap-1.5">

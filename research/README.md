@@ -45,7 +45,7 @@ python -m models.test_sdt_synthetic      # or: python -m pytest models
 
 ## Synthetic-user experiments
 
-Synthetic learners are useful for checking whether an algorithm can recover known weaknesses and how many observations it needs. Report results as **properties of the simulation under stated assumptions** — simulated improvement does not establish real learning effectiveness.
+Synthetic learners are useful for checking whether an algorithm can recover known weaknesses and how many observations it needs. Report results as **properties of the simulation under stated assumptions**. Simulated improvement does not establish real learning effectiveness.
 
 ## Connecting to the website
 
@@ -59,9 +59,9 @@ The website's learning engine (`lib/learning/`) is deliberately rule-based and t
 
 Any human-participant research requires appropriate institutional ethical review and informed consent **before** recruitment or data collection. See the Research Lab page and `docs/PRODUCT.md`.
 
-## Research TODOs (unverified citations — do not cite until verified)
+## Research TODOs (unverified citations; do not cite until verified)
 
-- Green & Swets (1966), *Signal Detection Theory and Psychophysics* — add a stable publisher URL.
-- Macmillan & Creelman (2005), *Detection Theory: A User's Guide* (2nd ed.) — add a stable publisher URL.
-- Peer-reviewed work on time pressure, authority cues and phishing susceptibility — locate and verify.
-- Kahneman (2011) and Cialdini on dual-process thinking / influence — verify editions and URLs.
+- Green & Swets (1966), *Signal Detection Theory and Psychophysics*: add a stable publisher URL.
+- Macmillan & Creelman (2005), *Detection Theory: A User's Guide* (2nd ed.): add a stable publisher URL.
+- Peer-reviewed work on time pressure, authority cues and phishing susceptibility: locate and verify.
+- Kahneman (2011) and Cialdini on dual-process thinking / influence: verify editions and URLs.
