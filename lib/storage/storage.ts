@@ -1,7 +1,8 @@
-import type { LearningProfile, UserPreferences } from "@/lib/types";
+import type { GamificationProgress, LearningProfile, UserPreferences } from "@/lib/types";
 import { createInitialLearningProfile, createInitialSkills } from "@/lib/learning/profile";
+import { INITIAL_GAMIFICATION_PROGRESS } from "@/lib/gamification";
 import type { SessionState } from "@/lib/simulation/session";
-import { isValidPreferences, isValidProfile, isValidSession } from "./validate";
+import { isValidGamificationProgress, isValidPreferences, isValidProfile, isValidSession } from "./validate";
 
 /**
  * Versioned localStorage persistence. Everything stays in the user's browser:
@@ -14,6 +15,7 @@ export const STORAGE_KEYS = {
   profile: "humanfirewall:v1:profile",
   preferences: "humanfirewall:v1:preferences",
   session: "humanfirewall:v1:session",
+  gamification: "humanfirewall:v1:gamification",
 } as const;
 
 export const DEFAULT_PREFERENCES: UserPreferences = { largeText: false, reducedMotion: false };
@@ -126,6 +128,15 @@ export function writeSession(session: SessionState | null, store: KeyValueStore 
     }
   }
   return writeJson(store, STORAGE_KEYS.session, session);
+}
+
+export function readGamificationProgress(store: KeyValueStore | null = getBrowserStore()): GamificationProgress {
+  const { status, value } = readJson(store, STORAGE_KEYS.gamification);
+  return status === "ok" && isValidGamificationProgress(value) ? value : INITIAL_GAMIFICATION_PROGRESS;
+}
+
+export function writeGamificationProgress(progress: GamificationProgress, store: KeyValueStore | null = getBrowserStore()): boolean {
+  return writeJson(store, STORAGE_KEYS.gamification, progress);
 }
 
 /** Erase all HumanFirewall data from this browser. */

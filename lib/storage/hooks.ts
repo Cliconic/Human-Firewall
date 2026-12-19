@@ -1,16 +1,19 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { LearningProfile, UserPreferences } from "@/lib/types";
+import type { GamificationProgress, LearningProfile, UserPreferences } from "@/lib/types";
 import { createInitialLearningProfile } from "@/lib/learning/profile";
+import { INITIAL_GAMIFICATION_PROGRESS } from "@/lib/gamification";
 import {
   DEFAULT_PREFERENCES,
   STORAGE_KEYS,
   clearAllData,
+  readGamificationProgress,
   readPreferences,
   readProfile,
   writePreferences,
   writeProfile,
+  writeGamificationProgress,
   type ReadStatus,
 } from "./storage";
 
@@ -24,6 +27,7 @@ type Listener = () => void;
 const listeners = new Set<Listener>();
 let profileCache: { profile: LearningProfile; status: ReadStatus } | null = null;
 let prefsCache: UserPreferences | null = null;
+let gamificationCache: GamificationProgress | null = null;
 
 function emit() {
   for (const l of listeners) l();
@@ -35,6 +39,7 @@ function subscribe(listener: Listener) {
     if (e.key === null || Object.values(STORAGE_KEYS).includes(e.key as never)) {
       profileCache = null;
       prefsCache = null;
+      gamificationCache = null;
       emit();
     }
   };
@@ -55,6 +60,11 @@ function getPrefsSnapshot() {
   return prefsCache;
 }
 
+function getGamificationSnapshot() {
+  if (!gamificationCache) gamificationCache = readGamificationProgress();
+  return gamificationCache;
+}
+
 const getServerSnapshot = () => null;
 
 export function setProfile(next: LearningProfile) {
@@ -67,6 +77,7 @@ export function resetAllProgress() {
   clearAllData();
   profileCache = { profile: createInitialLearningProfile(), status: "empty" };
   prefsCache = null;
+  gamificationCache = INITIAL_GAMIFICATION_PROGRESS;
   emit();
 }
 
@@ -90,4 +101,17 @@ export function usePreferences() {
     emit();
   }, []);
   return { preferences: prefs ?? DEFAULT_PREFERENCES, hydrated: prefs !== null, setPreferences };
+}
+
+export function useGamificationProgress() {
+  const progress = useSyncExternalStore(subscribe, getGamificationSnapshot, getServerSnapshot);
+  const update = useCallback((fn: (p: GamificationProgress) => GamificationProgress) => {
+    const next = fn(getGamificationSnapshot());
+    if (next !== gamificationCache) {
+      writeGamificationProgress(next);
+      gamificationCache = next;
+      emit();
+    }
+  }, []);
+  return { progress: progress ?? null, update };
 }

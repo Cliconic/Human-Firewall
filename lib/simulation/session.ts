@@ -95,9 +95,11 @@ export interface SessionState {
   scenarioIds: string[];
   messages: Record<string, MessageState>;
   completedAt: string | null;
+  difficulty?: "standard" | "impossible";
+  correctCount?: number;
 }
 
-export function createSession(scenarioIds: string[], now: Date = new Date()): SessionState {
+export function createSession(scenarioIds: string[], now: Date = new Date(), difficulty: "standard" | "impossible" = "standard"): SessionState {
   const messages: Record<string, MessageState> = {};
   for (const id of scenarioIds) {
     messages[id] = { scenarioId: id, read: false, folder: "inbox", actions: [], openedAt: null, contactsTried: [], result: null };
@@ -109,6 +111,8 @@ export function createSession(scenarioIds: string[], now: Date = new Date()): Se
     scenarioIds,
     messages,
     completedAt: null,
+    difficulty,
+    correctCount: 0,
   };
 }
 
@@ -158,7 +162,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
             },
       );
     case "decide":
-      return patch(state, action.scenarioId, (m) => {
+      const decided = patch(state, action.scenarioId, (m) => {
         if (m.result) return m;
         const ev = evaluateDecision(action.scenario.isFraudulent, action.decision);
         // Only verification through the RELEVANT trusted channel counts as independent verification.
@@ -180,6 +184,9 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         };
         return { ...m, result, folder: action.decision === "suspicious" ? "reported" : "archived" };
       });
+      const result = decided.messages[action.scenarioId]?.result;
+      const previous = state.messages[action.scenarioId]?.result;
+      return result && !previous ? { ...decided, correctCount: (state.correctCount ?? 0) + (result.correct ? 1 : 0) } : decided;
     case "complete":
       return state.completedAt ? state : { ...state, completedAt: action.completedAt };
     default:
@@ -192,4 +199,3 @@ export function sessionProgress(state: SessionState): { done: number; total: num
   const done = state.scenarioIds.filter((id) => state.messages[id]?.result).length;
   return { done, total };
 }
-

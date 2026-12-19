@@ -228,6 +228,18 @@ export interface UserPreferences {
   reducedMotion: boolean;
 }
 
+export type SpecialtyBadgeId = "eagle-eye" | "skeptic" | "streak-master" | "zero-trust-god" | "survived-the-gauntlet";
+
+/** Local-only game progress for the Simulation Lab. */
+export interface GamificationProgress {
+  totalXp: number;
+  streak: number;
+  bestStreak: number;
+  unlockedBadges: SpecialtyBadgeId[];
+  phishingStreak: number;
+  legitimateStreak: number;
+}
+
 export interface CalibrationBin {
   lower: number;
   upper: number;

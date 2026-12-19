@@ -51,6 +51,25 @@ export const ALGORITHM_CONFIG = {
     /** How many of the most recent results count as "recent misses" for lesson recommendations. */
     recentWindow: 10,
   },
+
+  gamification: {
+    baseXp: 100,
+    falseAlarmPenaltyXp: 25,
+    multiplierAtStreak: { standard: 1, boost: 1.5, max: 2 },
+    streakThresholds: { boost: 3, max: 5 },
+    ranks: [
+      { name: "Mailroom Intern", minXp: 0 },
+      { name: "Inbox Inspector", minXp: 300 },
+      { name: "Threat Analyst", minXp: 700 },
+      { name: "Red Team Watcher", minXp: 1_200 },
+      { name: "Zero-Trust Legend", minXp: 2_000 },
+    ],
+    badges: {
+      eagleEyePhishingStreak: 3,
+      skepticLegitimateStreak: 5,
+      streakMaster: 5,
+    },
+  },
 } as const;
 
 export type AlgorithmConfig = typeof ALGORITHM_CONFIG;

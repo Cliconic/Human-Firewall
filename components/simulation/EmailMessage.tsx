@@ -17,11 +17,15 @@ export function EmailMessage({
   content,
   onAction,
   highlights,
+  stamp,
+  rewardNotice,
   compact = false,
 }: {
   content: EmailContent;
   onAction?: (action: string) => void;
   highlights?: Partial<Record<EvidenceLocation, number[]>>;
+  stamp?: "approved" | "denied";
+  rewardNotice?: { xpDelta: number; falseAlarm: boolean };
   compact?: boolean;
 }) {
   const [senderOpen, setSenderOpen] = useState(false);
@@ -31,7 +35,22 @@ export function EmailMessage({
   const log = (a: string) => onAction?.(a);
 
   return (
-    <article className="surface-mail relative font-[family-name:var(--font-mail)] text-mail-text" aria-label={`Email: ${content.subject}`}>
+    <article className={cn("surface-mail relative font-[family-name:var(--font-mail)] text-mail-text", stamp && "email-stamp-impact")} aria-label={`Email: ${content.subject}`}>
+      {stamp && (
+        <span
+          key={stamp}
+          aria-hidden="true"
+          className={cn("email-result-stamp", stamp === "approved" ? "email-result-stamp-approved" : "email-result-stamp-denied")}
+        >
+          {stamp === "approved" ? "APPROVED" : "DENIED"}
+        </span>
+      )}
+      {rewardNotice && (rewardNotice.xpDelta !== 0 || rewardNotice.falseAlarm) && (
+        <span key={`${rewardNotice.xpDelta}-${rewardNotice.falseAlarm}`} role="status" className={`email-reward-pop${rewardNotice.falseAlarm ? " email-reward-false-alarm" : ""}`}>
+          {rewardNotice.falseAlarm ? "FALSE ALARM · " : ""}
+          {rewardNotice.xpDelta > 0 ? `+${rewardNotice.xpDelta} XP` : rewardNotice.xpDelta < 0 ? `${rewardNotice.xpDelta} XP` : ""}
+        </span>
+      )}
       <Highlight marks={highlights?.subject}>
         <h2 className={cn("font-semibold leading-snug tracking-[-0.01em]", compact ? "text-lg" : "text-[1.35rem]")}>{content.subject}</h2>
       </Highlight>

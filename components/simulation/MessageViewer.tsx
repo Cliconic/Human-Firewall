@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { AuthoredEmailScenario, EvidenceLocation } from "@/lib/types";
 import type { MessageState } from "@/lib/simulation/session";
 import { toVisibleScenario } from "@/data/scenarios";
+import { evaluateDecision } from "@/lib/scoring/outcome";
 import { EmailMessage } from "./EmailMessage";
 import { DecisionPanel, type DecisionSubmission } from "./DecisionPanel";
 import { ContactDirectory } from "./ContactDirectory";
@@ -18,6 +19,7 @@ export function MessageViewer({
   onSubmit,
   onContinue,
   continueLabel,
+  rewardNotice,
   onBack,
 }: {
   scenario: AuthoredEmailScenario;
@@ -27,11 +29,15 @@ export function MessageViewer({
   onSubmit: (s: DecisionSubmission) => void;
   onContinue: () => void;
   continueLabel: string;
+  rewardNotice?: { xpDelta: number; falseAlarm: boolean };
   onBack?: () => void;
 }) {
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const visible = toVisibleScenario(scenario);
   const decided = state.result !== null;
+  const stamp = state.result && state.result.decisionDetails.decision !== "verify"
+    ? evaluateDecision(scenario.isFraudulent, state.result.decisionDetails.decision).correct ? "approved" : "denied"
+    : undefined;
 
   const highlights: Partial<Record<EvidenceLocation, number[]>> | undefined = decided
     ? scenario.debrief.evidence.reduce<Partial<Record<EvidenceLocation, number[]>>>((acc, e, i) => {
@@ -51,7 +57,7 @@ export function MessageViewer({
         </button>
       )}
 
-      <EmailMessage content={visible.content} onAction={onAction} highlights={highlights} />
+      <EmailMessage content={visible.content} onAction={onAction} highlights={highlights} stamp={stamp} rewardNotice={rewardNotice} />
 
       <aside
         aria-label="What you know"

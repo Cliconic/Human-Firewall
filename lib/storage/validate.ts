@@ -1,7 +1,9 @@
 import type {
   DetailedSimulationResult,
+  GamificationProgress,
   LearningProfile,
   SkillPerformance,
+  SpecialtyBadgeId,
   UserPreferences,
 } from "@/lib/types";
 import { isSkillTag } from "@/lib/learning/skills";
@@ -71,6 +73,15 @@ export function isValidProfile(v: unknown): v is LearningProfile {
 
 export function isValidPreferences(v: unknown): v is UserPreferences {
   return isObj(v) && typeof v.largeText === "boolean" && typeof v.reducedMotion === "boolean";
+}
+
+const BADGES: SpecialtyBadgeId[] = ["eagle-eye", "skeptic", "streak-master", "zero-trust-god", "survived-the-gauntlet"];
+export function isValidGamificationProgress(v: unknown): v is GamificationProgress {
+  return (
+    isObj(v) && isNonNegInt(v.totalXp) && isNonNegInt(v.streak) && isNonNegInt(v.bestStreak) &&
+    v.bestStreak >= v.streak && isNonNegInt(v.phishingStreak) && isNonNegInt(v.legitimateStreak) &&
+    Array.isArray(v.unlockedBadges) && v.unlockedBadges.every((badge) => BADGES.includes(badge as SpecialtyBadgeId))
+  );
 }
 
 function isValidMessageState(v: unknown): v is MessageState {

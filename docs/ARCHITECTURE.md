@@ -50,7 +50,7 @@ Python research code under `research/` is independent. The web app never imports
 
 ## Shared contracts (`lib/types.ts`)
 
-`types.ts` is the single source of truth. The core interfaces (`Scenario`, `SimulationResult`, `EmailScenario`, `DecisionDetails`, `DetailedSimulationResult`, `SkillPerformance`, `LearningProfile`, `Lesson`, `ResearchSource`, `LearningRecommendation`, `PerformanceMetrics`) match the spec exactly. Extensions are additive:
+`types.ts` is the single source of truth. The core interfaces (`Scenario`, `SimulationResult`, `EmailScenario`, `DecisionDetails`, `DetailedSimulationResult`, `SkillPerformance`, `LearningProfile`, `GamificationProgress`, `Lesson`, `ResearchSource`, `LearningRecommendation`, `PerformanceMetrics`) match the spec exactly. Extensions are additive:
 
 | Type | Purpose |
 | --- | --- |
@@ -120,9 +120,17 @@ All thresholds live in `config.ts` (`ALGORITHM_CONFIG`). Change the numbers ther
   Ties go to more weak skills matched, then beginner lessons first, then curriculum order. Completed lessons are excluded. At most 3 are returned.
 - **Scenario recommendations** (`recommendNextScenarios`): unseen, then misjudged, weighted by skill need.
 
+## Simulation rewards (`lib/gamification`)
+
+- Correct classifications award 100 XP, multiplied by the resulting streak: 1× for streaks 1–2, 1.5× for 3–4, and 2× for 5+.
+- Incorrect classifications reset the streak. A false alarm (flagging a legitimate message) also deducts 25 XP, floored at zero.
+- Clearance thresholds, multiplier boundaries and badge conditions live in `ALGORITHM_CONFIG.gamification`.
+- The reward record stores XP, current and best streaks, specialty badges, and the two category streaks needed to unlock Eagle Eye and Skeptic. It is local-only and separate from learning metrics.
+- The UI applies reward state 300 ms after a decision, alongside the APPROVED/DENIED stamp landing.
+
 ## Storage (`lib/storage`)
 
-- Keys: `humanfirewall:v1:profile`, `humanfirewall:v1:preferences`, `humanfirewall:v1:session`.
+- Keys: `humanfirewall:v1:profile`, `humanfirewall:v1:preferences`, `humanfirewall:v1:session`, `humanfirewall:v1:gamification`.
 - Every read is validated by hand-written guards (`validate.ts`). Invalid data returns `null`, the dashboard shows a "couldn't read saved data" notice, and the user can reset.
 - `deserializeProfile` fills in skills added after the profile was saved, so adding a skill tag doesn't break existing users.
 - Hooks (`hooks.ts`, client only) use `useSyncExternalStore` with a `null` server snapshot, so SSR never touches `window` and hydration doesn't mismatch.
