@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+coverage/
+
+# environment & secrets
+.env
+.env*.local
+.env.*
+!.env.example
+*.pem
+
+# Python research workspace
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+research/data/
+research/datasets/
+research/results/*.csv
+research/results/*.parquet
+research/results/*.png
+!research/results/.gitkeep
+
+# private data
+private/
+*.sqlite
+*.db
+
+# local machine configuration
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+npm-debug.log*
+.vercel
